@@ -110,14 +110,15 @@ const pool=k=>matchingItems(k);
 const weatherPool=k=>{
  const matches=matchingItems(k);
  const warmer=matches.filter(i=>i.warmth>=2);
- return WEATHER.temp<60&&warmer.length?warmer:matches;
+ return WEATHER.temp<60&&(k==="top"||k==="extra")&&warmer.length?warmer:matches;
 };
 function makeFit(){
  S.fit={};
  D.slots.forEach(slot=>{S.fit[slot.key]=pick(weatherPool(slot.key))});
- S.why=D.slots.some(slot=>WEATHER.temp<60&&matchingItems(slot.key).some(i=>i.warmth>=2))
-  ?"58°F rule: warmer tagged pieces are prioritized when available."
-  :"58°F rule: no warmer pieces match this occasion and formality.";
+ const warmSlots=D.slots.filter(slot=>WEATHER.temp<60&&(slot.key==="top"||slot.key==="extra")&&matchingItems(slot.key).some(i=>i.warmth>=2));
+ S.why=warmSlots.length
+  ?`Picked a warmer ${warmSlots.map(slot=>slot.key).join(" and ")} because it's ${WEATHER.temp}°F.`
+  :`No warmer top or extra matches these tags at ${WEATHER.temp}°F.`;
  S.isSaved=false;S.justSaved=null;
 }
 const pic=i=>{
@@ -138,8 +139,8 @@ function home(){
 }
 function outfit(){
   const card=(slot,idx)=>{const k=slot.key,i=S.fit[k],n=pool(k).length;
-    if(!i)return `<div class="hang"><span class="clip"></span><span class="photo${tint(idx)}"><span class="desc">Nothing tagged for ${esc(S.occ)} at this formality.</span></span><span class="hash">#${esc(slot.key)}</span></div>`;
-    const swapText=n>1?"Tap to swap.":"No other weather-matched options.";
+    if(!i)return `<div class="hang"><span class="clip"></span><span class="photo${tint(idx)}"><span class="desc">Nothing tagged for this occasion (${esc(S.occ)}).</span></span><span class="hash">#${esc(slot.key)}</span></div>`;
+    const swapText=n>1?"Tap to swap.":"No other tagged options.";
     return `<button class="hang" data-act="swap" data-v="${esc(k)}" aria-label="${esc(i.name)}. ${esc(i.alt)} ${swapText}">
       <span class="clip"></span><span class="photo${tint(idx)}">${pic(i)}${n>1?'<span class="chip">⇄ swap</span>':""}</span>
       <span class="hash">#${esc(slot.key)}</span><span class="desc">${esc(i.name)}</span></button>`};
@@ -148,21 +149,21 @@ function outfit(){
   <p class="note">Why this outfit: ${esc(S.why)}</p>
   <div class="actions"><button class="pill" data-act="again">New outfit</button>
     <button class="pill solid" data-act="save" ${S.isSaved?"disabled":""}>${S.isSaved?"Saved":"Save outfit"}</button></div>
-  ${S.justSaved!==null?`<p class="note" role="status">Saved. You got dressed in ${S.justSaved} seconds.</p>`:""}
+  ${S.justSaved!==null?`<p class="note" role="status">Saved in ${S.justSaved}s.</p>`:""}
   ${S.storageError?`<p class="note" role="alert">${esc(S.storageError)}</p>`:""}
   <div class="board">${D.slots.map(card).join("")}</div>${logo}`;
 }
 function swap(){
   const k=S.swap,ph=slotLabel(k);
   return `<h1>swap your ${esc(ph)}</h1><p class="lede">Choose one that works for ${esc(S.occ.toLowerCase())}.</p>
-  ${matchingItems(k).map(i=>`<button class="opt" data-act="choose" data-v="${esc(i.id)}" ${i.id===S.fit[k]?.id?'aria-current="true"':""}>
+  ${matchingItems(k).map(i=>`<button class="opt" data-act="choose" data-v="${esc(i.id)}" aria-label="${esc(i.name)}. ${esc(i.alt)}" ${i.id===S.fit[k]?.id?'aria-current="true"':""}>
     <span class="th" aria-hidden="true">${pic(i)}</span><span><b>${esc(i.name)}</b>${i.id===S.fit[k]?.id?"<small>Current pick</small>":""}</span></button>`).join("")}
   <div class="actions"><button class="pill" data-act="cancel">Cancel</button></div>`;
 }
 function saved(){
   const list=S.saved.length?S.saved.map(s=>`<div class="fit"><span class="hash">#${esc(slug(s.occ))}</span>
     <div class="strip" aria-hidden="true">${s.items.map(i=>`<span class="th">${pic(i)}</span>`).join("")}</div>
-    <span class="desc">${s.items.map(i=>esc(i.name)).join(", ")}<br>Saved in ${s.sec} seconds</span></div>`).join("")
+    <span class="desc">${s.items.map(i=>esc(i.name)).join(", ")}<br>Saved in ${s.sec}s</span></div>`).join("")
    :`<p class="lede">No saved outfits yet. Pick an occasion, then tap Save outfit.</p>`;
   return `<h1>saved fits</h1><p class="lede">${S.saved.length} saved on this device.</p>
    ${S.storageError?`<p class="note" role="alert">${esc(S.storageError)}</p>`:""}${list}

@@ -140,7 +140,8 @@
     "Night Out",
     "Date",
     "Dinner",
-    "Class"
+    "Class",
+    "Interview"
    ],
    "formality": 2,
    "warmth": 1,
@@ -187,7 +188,9 @@
     "Class",
     "Night Out",
     "Dinner",
-    "Date"
+    "Date",
+    "Interview",
+    "Game Day"
    ],
    "formality": 2,
    "warmth": 1,
@@ -266,7 +269,8 @@
     "Class",
     "Night Out",
     "Dinner",
-    "Date"
+    "Date",
+    "Interview"
    ],
    "formality": 2,
    "warmth": 1,
@@ -314,7 +318,8 @@
     "Class",
     "Night Out",
     "Dinner",
-    "Date"
+    "Date",
+    "Game Day"
    ],
    "formality": 2,
    "warmth": 1,
@@ -343,7 +348,8 @@
    "occasions": [
     "Night Out",
     "Dinner",
-    "Date"
+    "Date",
+    "Interview"
    ],
    "formality": 2,
    "warmth": 2,
@@ -436,7 +442,8 @@
     "Class",
     "Night Out",
     "Dinner",
-    "Date"
+    "Date",
+    "Interview"
    ],
    "formality": 2,
    "warmth": 1,
@@ -484,7 +491,8 @@
     "Class",
     "Night Out",
     "Dinner",
-    "Date"
+    "Date",
+    "Game Day"
    ],
    "formality": 2,
    "warmth": 2,
