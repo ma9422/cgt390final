@@ -1,0 +1,592 @@
+{
+ "_comment": "formality: 1 casual, 2 smart casual, 3 dressy. warmth: 1 light, 2 medium, 3 warm. Tags and scores are first guesses; edit freely.",
+ "slots": [
+  {
+   "key": "top",
+   "label": "top"
+  },
+  {
+   "key": "bottom",
+   "label": "bottom"
+  },
+  {
+   "key": "shoes",
+   "label": "shoes"
+  },
+  {
+   "key": "head",
+   "label": "eyewear or hair piece"
+  },
+  {
+   "key": "bag",
+   "label": "bag"
+  },
+  {
+   "key": "extra",
+   "label": "charm, jewelry or socks"
+  }
+ ],
+ "occasions": [
+  {
+   "name": "Class",
+   "formality": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Night Out",
+   "formality": [
+    1,
+    3
+   ]
+  },
+  {
+   "name": "Dinner",
+   "formality": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Date",
+   "formality": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Interview",
+   "formality": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Game Day",
+   "formality": [
+    1,
+    2
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "cat-laptop-graphic-tee",
+   "name": "Cat laptop graphic tee",
+   "type": "top",
+   "occasions": [
+    "Class",
+    "Game Day",
+    "Night Out"
+   ],
+   "formality": 1,
+   "warmth": 1,
+   "color": "#ffffff",
+   "alt": "White t-shirt with a cat typing on a laptop and the text hiiiii :3",
+   "img": "img/tee.jpg"
+  },
+  {
+   "id": "black-lace-up-denim-shorts",
+   "name": "Black lace-up denim shorts",
+   "type": "bottom",
+   "occasions": [
+    "Night Out"
+   ],
+   "formality": 1,
+   "warmth": 1,
+   "color": "#444444",
+   "alt": "Black micro denim shorts with lace-up sides and zip pockets",
+   "img": "img/shorts.jpg"
+  },
+  {
+   "id": "black-platform-flare-boots",
+   "name": "Black platform flare boots",
+   "type": "shoes",
+   "occasions": [
+    "Night Out",
+    "Class",
+    "Game Day"
+   ],
+   "formality": 1,
+   "warmth": 2,
+   "color": "#333333",
+   "alt": "Black chunky platform boots with a flared folded leg",
+   "img": "img/boots.jpg"
+  },
+  {
+   "id": "black-square-glasses",
+   "name": "Black square glasses",
+   "type": "head",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Interview",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "color": "#111111",
+   "alt": "Black square-frame eyeglasses",
+   "img": "img/glasses.jpg"
+  },
+  {
+   "id": "black-patent-shoulder-bag",
+   "name": "Black patent shoulder bag",
+   "type": "bag",
+   "occasions": [
+    "Night Out",
+    "Date",
+    "Dinner",
+    "Class"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "color": "#222222",
+   "alt": "Black patent leather shoulder bag with buckle straps and ring hardware",
+   "img": "img/bag.jpg"
+  },
+  {
+   "id": "skull-star-raccoon-charm",
+   "name": "Skull star raccoon-tail charm",
+   "type": "extra",
+   "occasions": [
+    "Night Out",
+    "Class",
+    "Game Day"
+   ],
+   "formality": 1,
+   "warmth": 1,
+   "color": "#dcdce6",
+   "alt": "Silver skull and star bag charm with a striped raccoon-tail keychain",
+   "img": "img/charm.jpg"
+  },
+  {
+   "id": "black-buttoned-vest",
+   "name": "Black high-neck button vest",
+   "type": "top",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Interview"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "color": "#1c1c1c",
+   "alt": "Black sleeveless vest with a high neck and brown buttons down the front",
+   "img": "img/closet/black-buttoned-vest.png"
+  },
+  {
+   "id": "black-plaid-pleated-mini-skirt",
+   "name": "Black plaid pleated mini skirt",
+   "type": "bottom",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "color": "#2a2a2e",
+   "alt": "Black plaid pleated mini skirt with a black ribbon belt",
+   "img": "img/closet/black-plaid-pleated-mini-skirt.png"
+  },
+  {
+   "id": "gray-ribbed-socks",
+   "name": "Gray ribbed socks",
+   "type": "extra",
+   "occasions": [
+    "Class",
+    "Game Day"
+   ],
+   "formality": 1,
+   "warmth": 3,
+   "color": "#b5b5b5",
+   "alt": "Pair of chunky gray ribbed crew socks",
+   "img": "img/closet/gray-ribbed-socks.png"
+  },
+  {
+   "id": "black-rectangular-glasses",
+   "name": "Black rectangular glasses",
+   "type": "head",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Interview",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "color": "#111111",
+   "alt": "Black rectangular eyeglasses",
+   "img": "img/closet/black-rectangular-glasses.png"
+  },
+  {
+   "id": "silver-link-watch",
+   "name": "Silver link watch",
+   "type": "extra",
+   "occasions": [
+    "Class",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 3,
+   "warmth": 1,
+   "color": "#c8c8d0",
+   "alt": "Slim silver watch with a chunky link bracelet",
+   "img": "img/closet/silver-link-watch.png"
+  },
+  {
+   "id": "pink-black-strap-sneakers",
+   "name": "Pink sneakers with black straps",
+   "type": "shoes",
+   "occasions": [
+    "Class",
+    "Game Day",
+    "Date"
+   ],
+   "formality": 1,
+   "warmth": 1,
+   "color": "#f0b6c8",
+   "alt": "Pale pink low sneakers with black double straps and lace trim",
+   "img": "img/closet/pink-black-strap-sneakers.png"
+  },
+  {
+   "id": "pink-leather-handbag",
+   "name": "Pink leather handbag",
+   "type": "bag",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "color": "#f2b8cc",
+   "alt": "Pale pink leather handbag with two top handles and silver hardware",
+   "img": "img/closet/pink-leather-handbag.png"
+  },
+  {
+   "id": "black-wool-beret",
+   "name": "Black wool beret",
+   "type": "head",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date"
+   ],
+   "formality": 2,
+   "warmth": 2,
+   "color": "#111111",
+   "alt": "Black wool beret with a small logo pin",
+   "img": "img/closet/black-wool-beret.png"
+  },
+  {
+   "id": "pink-striped-bow-blouse",
+   "name": "Pink striped blouse with bow",
+   "type": "top",
+   "occasions": [
+    "Class",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "color": "#efc8d8",
+   "alt": "Pale pink pinstriped short-sleeve blouse with a lace collar and black bow",
+   "img": "img/closet/pink-striped-bow-blouse.png"
+  },
+  {
+   "id": "pink-quilted-shoulder-bag",
+   "name": "Pink quilted shoulder bag",
+   "type": "bag",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "color": "#f2b8cc",
+   "alt": "Pink quilted shoulder bag with black rolled handles and a large black logo",
+   "img": "img/closet/pink-quilted-shoulder-bag.png"
+  },
+  {
+   "id": "black-lace-bow-mini-skirt",
+   "name": "Black lace mini skirt with bows",
+   "type": "bottom",
+   "occasions": [
+    "Night Out",
+    "Date"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "color": "#1c1c1c",
+   "alt": "Black floral lace mini skirt with cream lace trim and pink bows",
+   "img": "img/closet/black-lace-bow-mini-skirt.png"
+  },
+  {
+   "id": "pale-pink-fold-over-boots",
+   "name": "Pale pink fold-over boots",
+   "type": "shoes",
+   "occasions": [
+    "Night Out",
+    "Dinner",
+    "Date"
+   ],
+   "formality": 2,
+   "warmth": 2,
+   "color": "#ecd6df",
+   "alt": "Pale pink wedge ankle boots with a folded cuff and silver padlock charm",
+   "img": "img/closet/pale-pink-fold-over-boots.png"
+  },
+  {
+   "id": "black-lace-thigh-high-socks",
+   "name": "Black lace thigh-high socks",
+   "type": "extra",
+   "occasions": [
+    "Night Out",
+    "Date"
+   ],
+   "formality": 2,
+   "warmth": 2,
+   "color": "#111111",
+   "alt": "Black knit thigh-high socks with lace tops and ribbon ties",
+   "img": "img/closet/black-lace-thigh-high-socks.png"
+  },
+  {
+   "id": "cream-embroidered-cami",
+   "name": "Cream embroidered cami",
+   "type": "top",
+   "occasions": [
+    "Night Out",
+    "Dinner",
+    "Date"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "color": "#f0e8d8",
+   "alt": "Cream satin camisole with silver floral embroidery and thin straps",
+   "img": "img/closet/cream-embroidered-cami.png"
+  },
+  {
+   "id": "dark-oval-sunglasses",
+   "name": "Oversized dark sunglasses",
+   "type": "head",
+   "occasions": [
+    "Class",
+    "Game Day",
+    "Date"
+   ],
+   "formality": 1,
+   "warmth": 1,
+   "color": "#2a1c1c",
+   "alt": "Oversized round black sunglasses with dark lenses",
+   "img": "img/closet/dark-oval-sunglasses.png"
+  },
+  {
+   "id": "brown-floral-claw-clip",
+   "name": "Brown floral claw clip",
+   "type": "head",
+   "occasions": [
+    "Class",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "color": "#4a3028",
+   "alt": "Brown glossy hair claw clip with a cream flower and gold initial",
+   "img": "img/closet/brown-floral-claw-clip.png"
+  },
+  {
+   "id": "gold-knot-earrings",
+   "name": "Gold knot earrings",
+   "type": "extra",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 3,
+   "warmth": 1,
+   "color": "#d9b45a",
+   "alt": "Pair of gold knot stud earrings",
+   "img": "img/closet/gold-knot-earrings.png"
+  },
+  {
+   "id": "brown-eyelet-mini-skirt",
+   "name": "Brown eyelet mini skirt",
+   "type": "bottom",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "color": "#4a3a3e",
+   "alt": "Dark brown wool mini skirt with scalloped eyelet embroidery at the hem",
+   "img": "img/closet/brown-eyelet-mini-skirt.png"
+  },
+  {
+   "id": "burgundy-ballet-flats",
+   "name": "Burgundy ballet flats",
+   "type": "shoes",
+   "occasions": [
+    "Class",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "color": "#6b1e2e",
+   "alt": "Burgundy leather ballet flats with small bows",
+   "img": "img/closet/burgundy-ballet-flats.png"
+  },
+  {
+   "id": "gray-angel-graphic-tee",
+   "name": "Gray angel graphic tee",
+   "type": "top",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Date",
+    "Game Day"
+   ],
+   "formality": 1,
+   "warmth": 1,
+   "color": "#9fa5ad",
+   "alt": "Gray fitted t-shirt printed with three vintage angels holding stars",
+   "img": "img/closet/gray-angel-graphic-tee.png"
+  },
+  {
+   "id": "brown-tweed-lace-mini-skirt",
+   "name": "Brown tweed mini skirt with lace",
+   "type": "bottom",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date"
+   ],
+   "formality": 2,
+   "warmth": 2,
+   "color": "#6b5a4a",
+   "alt": "Brown herringbone tweed mini skirt with white lace trim and a heart buckle belt",
+   "img": "img/closet/brown-tweed-lace-mini-skirt.png"
+  },
+  {
+   "id": "denim-baguette-bag",
+   "name": "Denim baguette bag",
+   "type": "bag",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Date",
+    "Game Day"
+   ],
+   "formality": 1,
+   "warmth": 1,
+   "color": "#7e94b0",
+   "alt": "Blue denim baguette shoulder bag with a leather strap and snakeskin clasp",
+   "img": "img/closet/denim-baguette-bag.png"
+  },
+  {
+   "id": "silver-cuff-ring",
+   "name": "Silver cuff ring",
+   "type": "extra",
+   "occasions": [
+    "Night Out",
+    "Dinner",
+    "Date"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "color": "#c8c8d0",
+   "alt": "Wide polished silver cuff ring",
+   "img": "img/closet/silver-cuff-ring.png"
+  },
+  {
+   "id": "black-denim-flower-slides",
+   "name": "Black denim flower slides",
+   "type": "shoes",
+   "occasions": [
+    "Night Out",
+    "Dinner",
+    "Date"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "color": "#1f2a38",
+   "alt": "Black denim kitten-heel slides with a camellia flower on each strap",
+   "img": "img/closet/black-denim-flower-slides.png"
+  },
+  {
+   "id": "silver-star-drop-earrings",
+   "name": "Silver star drop earrings",
+   "type": "extra",
+   "occasions": [
+    "Night Out",
+    "Dinner",
+    "Date"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "color": "#c8c8d0",
+   "alt": "Pair of silver drop earrings with stars and gray stones",
+   "img": "img/closet/silver-star-drop-earrings.png"
+  },
+  {
+   "id": "silver-flower-ring",
+   "name": "Silver flower ring",
+   "type": "extra",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "color": "#c8c8d0",
+   "alt": "Small silver outline flower ring",
+   "img": "img/closet/silver-flower-ring.png"
+  },
+  {
+   "id": "clear-rectangular-glasses",
+   "name": "Clear rectangular glasses",
+   "type": "head",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Interview",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "color": "#dddddd",
+   "alt": "Thin rectangular glasses with clear frames",
+   "img": "img/closet/clear-rectangular-glasses.png"
+  }
+ ]
+}
