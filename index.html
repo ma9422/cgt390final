@@ -113,8 +113,14 @@ const weatherPool=k=>{
  return WEATHER.temp<60&&(k==="top"||k==="extra")&&warmer.length?warmer:matches;
 };
 function makeFit(){
+ const previousFit=S.occ===S.fitOcc?S.fit:{};
  S.fit={};
- D.slots.forEach(slot=>{S.fit[slot.key]=pick(weatherPool(slot.key))});
+ D.slots.forEach(slot=>{
+  const options=weatherPool(slot.key);
+  const alternatives=options.filter(item=>item.id!==previousFit[slot.key]?.id);
+  S.fit[slot.key]=pick(alternatives.length?alternatives:options);
+ });
+ S.fitOcc=S.occ;
  const warmSlots=D.slots.filter(slot=>WEATHER.temp<60&&(slot.key==="top"||slot.key==="extra")&&matchingItems(slot.key).some(i=>i.warmth>=2));
  S.why=warmSlots.length
   ?`Picked a warmer ${warmSlots.map(slot=>slot.key).join(" and ")} because it's ${WEATHER.temp}°F.`
