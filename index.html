@@ -41,10 +41,11 @@ h1{margin:6px 0 10px;font-size:clamp(32px,9.5vw,44px);font-weight:500;letter-spa
   background:var(--blue);box-shadow:0 1px 3px #0003}
 .photo.stone{background:var(--stone)}
 .photo.occ{aspect-ratio:1/.72}
-.photo img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.photo img{width:100%;height:100%;object-fit:contain}
+.photo img.multiply,.th img.multiply{mix-blend-mode:multiply}
 .photo .e{font-size:46px}
 .em{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:36px;border:1px solid #0002}
-.chip{position:absolute;right:8px;bottom:8px;padding:4px 10px;border-radius:999px;background:#fff;font-size:12px;font-weight:600;box-shadow:0 1px 2px #0003}
+.chip{position:absolute;right:8px;bottom:8px;padding:4px 10px;border-radius:999px;background:#fff;font-size:14px;font-weight:600;box-shadow:0 1px 2px #0003}
 .hash{display:block;margin:10px 0 2px;font-size:18px;font-weight:500;letter-spacing:-.01em}
 .desc{display:block;font-size:14px;line-height:1.35;color:var(--muted)}
 .hang:active .photo{transform:scale(.99)}
@@ -54,9 +55,9 @@ h1{margin:6px 0 10px;font-size:clamp(32px,9.5vw,44px);font-weight:500;letter-spa
 .opt{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;margin-bottom:10px;padding:8px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px}
 .opt[aria-current=true]{border-color:var(--ink)}
 .opt b{display:block;font-size:16px;font-weight:500}
-.opt small{font-size:13px;color:var(--muted)}
+.opt small{font-size:14px;color:var(--muted)}
 .th{width:56px;height:56px;flex:none;display:grid;place-items:center;overflow:hidden;background:var(--blue)}
-.th img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.th img{width:100%;height:100%;object-fit:contain}
 .th .em{width:36px;height:36px;font-size:19px}
 .fit{margin-bottom:12px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px}
 .fit .hash{margin:0}
@@ -68,125 +69,179 @@ h1{margin:6px 0 10px;font-size:clamp(32px,9.5vw,44px);font-weight:500;letter-spa
   padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(246,245,243,.93);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
 .nav .pill{flex:1;max-width:260px}
 .nav .pill[aria-current=true]{background:var(--ink);color:#fff}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <main class="app" id="app" aria-live="polite"></main>
 <nav class="nav" aria-label="Main">
-  <button class="pill" id="nHome" data-act="home">Dress me</button>
-  <button class="pill" id="nSaved" data-act="saved">Saved fits</button>
+  <button class="pill" id="nHome" data-act="home" disabled>Dress me</button>
+  <button class="pill" id="nSaved" data-act="saved" disabled>Saved fits</button>
 </nav>
 
 <script>
-const OCC=[
- ["Class","📚","lectures, labs and long days on campus"],
- ["Night Out","🪩","going out with friends"],
- ["Dinner","🍝","a nice table, not too formal"],
- ["Date","💘","a little extra effort"],
- ["Interview","💼","polished and professional"],
- ["Game Day","🏀","show your spirit in the stands"]
-];
-const TYPES=[["top","top","top"],["bottom","bottom","bottom"],["shoes","shoes","shoes"],
- ["head","head","eyewear or hair piece"],["bag","bag","bag"],["extra","extras","charm or jewelry"]];
-const C=[
- ["Cat laptop graphic tee","top","👕","#fff","Class,Game Day,Night Out","img/tee.jpg"],
- ["White ruched cami","top","👚","#fff","Night Out,Date,Dinner"],
- ["Black blazer","top","🧥","#3b3b3b","Interview,Dinner"],
- ["Cream knit sweater","top","🧶","#f6e7c8","Class,Date,Dinner"],
- ["Black game day sweatshirt","top","👕","#555","Game Day,Class"],
- ["White button-up blouse","top","👔","#fff","Interview,Dinner"],
- ["Black lace-up denim shorts","bottom","🩳","#444","Night Out","img/shorts.jpg"],
- ["Brown mini skirt","bottom","🩳","#8a5a44","Night Out,Date"],
- ["Light wash jeans","bottom","👖","#a9c7ee","Class,Game Day,Dinner,Night Out"],
- ["Black trousers","bottom","👖","#444","Interview,Dinner"],
- ["Gray sweatpants","bottom","👖","#c4c4cc","Class,Game Day"],
- ["Pleated plaid skirt","bottom","🩳","#e9a3c0","Class,Date,Dinner"],
- ["Black platform flare boots","shoes","👢","#333","Night Out,Class,Game Day","img/boots.jpg"],
- ["White chunky platforms","shoes","👟","#fff","Class,Night Out,Game Day,Date"],
- ["Black loafers","shoes","👞","#333","Interview,Dinner"],
- ["Black ankle boots","shoes","👢","#444","Night Out,Dinner,Date"],
- ["Pink sneakers","shoes","👟","#ff9ec9","Class,Game Day"],
- ["Black square glasses","head","👓","#fff","Class,Interview,Dinner,Date,Game Day,Night Out","img/glasses.jpg"],
- ["Pink baseball cap","head","🧢","#ffb6d5","Class,Game Day"],
- ["Pearl hair clips","head","🎀","#fff4f8","Date,Dinner,Night Out"],
- ["Black patent shoulder bag","bag","👜","#222","Night Out,Date,Dinner,Class","img/bag.jpg"],
- ["Black tote bag","bag","👜","#3b3b3b","Class,Interview,Dinner,Game Day"],
- ["Skull star raccoon-tail charm","extra","⭐","#dcdce6","Night Out,Class,Game Day","img/charm.jpg"],
- ["Pearl necklace","extra","📿","#fff4f8","Date,Dinner,Interview"],
- ["Silver chain belt","extra","⛓️","#dcdce6","Night Out,Date"]
-].map((a,i)=>({id:i,name:a[0],type:a[1],icon:a[2],color:a[3],occ:a[4].split(","),img:a[5]||null}));
 const WEATHER={temp:58,text:"cloudy",icon:"⛅"};
-
-let S={view:"home",occ:null,fit:{},swap:null,saved:[],t0:Date.now(),justSaved:null,isSaved:false};
+const STORAGE_KEY="closetSavedFits";
+const OCCASION_DETAILS={
+ Class:["📚","lectures, labs and long days on campus"],
+ "Night Out":["🪩","going out with friends"],
+ Dinner:["🍝","a nice table, not too formal"],
+ Date:["💘","a little extra effort"],
+ Interview:["💼","polished and professional"],
+ "Game Day":["🏀","show your spirit in the stands"]
+};
+let D=null;
+let S={view:"home",occ:null,fit:{},swap:null,saved:[],t0:null,justSaved:null,isSaved:false,storageError:""};
 const $=s=>document.querySelector(s);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const pool=(t,o)=>C.filter(i=>i.type===t&&i.occ.includes(o));
-const slug=o=>o.toLowerCase().replace(" ","-");
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const occasion=o=>D.occasions.find(item=>item.name===o);
+const details=o=>OCCASION_DETAILS[o]||["👗","choose an outfit for today"];
+const slotLabel=k=>D.slots.find(slot=>slot.key===k)?.label||k;
+const slug=o=>o.toLowerCase().replace(/\s+/g,"-");
 const tint=n=>n%2?" stone":"";
-function makeFit(){S.fit={};TYPES.forEach(([k])=>{S.fit[k]=pick(pool(k,S.occ))});S.isSaved=false;S.justSaved=null}
-const pic=i=>i.img
-  ?`<img src="${i.img}" alt="" onerror="this.outerHTML='<span class=&quot;em&quot; style=&quot;background:${i.color}&quot;>${i.icon}</span>'">`
-  :`<span class="em" style="background:${i.color}">${i.icon}</span>`;
+const matchingItems=k=>{
+ const selected=occasion(S.occ);
+ if(!selected)return [];
+ const tagged=D.items.filter(i=>i.type===k&&i.occasions.includes(S.occ));
+ return tagged.filter(i=>i.formality>=selected.formality[0]&&i.formality<=selected.formality[1]);
+};
+const pool=k=>matchingItems(k);
+const weatherPool=k=>{
+ const matches=matchingItems(k);
+ const warmer=matches.filter(i=>i.warmth>=2);
+ return WEATHER.temp<60&&warmer.length?warmer:matches;
+};
+function makeFit(){
+ S.fit={};
+ D.slots.forEach(slot=>{S.fit[slot.key]=pick(weatherPool(slot.key))});
+ S.why=D.slots.some(slot=>WEATHER.temp<60&&matchingItems(slot.key).some(i=>i.warmth>=2))
+  ?"58°F rule: warmer tagged pieces are prioritized when available."
+  :"58°F rule: no warmer pieces match this occasion and formality.";
+ S.isSaved=false;S.justSaved=null;
+}
+const pic=i=>{
+ const src=esc(i.img),blend=/\.jpe?g(?:$|[?#])/i.test(i.img)?" multiply":"";
+ return `<img class="${blend.trim()}" src="${src}" alt="">`;
+};
 const logo='<div class="logo" aria-hidden="true">closet</div>';
 
 function home(){
   return `<h1>the <span class="script">closet</span> outfit menu</h1>
   <p class="lede">What are you dressing for? Tap an occasion and get a full look from clothes you already own.</p>
-  <div class="grid">${OCC.map(([o,e,d],i)=>`<button class="hang" data-act="occ" data-v="${o}" aria-label="${o}: ${d}">
-    <span class="clip"></span><span class="photo occ${tint(i%2+Math.floor(i/2)%2)}"><span class="e" aria-hidden="true">${e}</span></span>
-    <span class="hash">#${slug(o)}</span><span class="desc">${d}</span></button>`).join("")}</div>${logo}`;
+  <div class="grid">${D.occasions.map((item,i)=>{
+   const [icon,description]=details(item.name);
+   return `<button class="hang" data-act="occ" data-v="${esc(item.name)}" aria-label="${esc(item.name)}: ${esc(description)}">
+    <span class="clip"></span><span class="photo occ${tint(i%2+Math.floor(i/2)%2)}"><span class="e" aria-hidden="true">${icon}</span></span>
+    <span class="hash">#${esc(slug(item.name))}</span><span class="desc">${esc(description)}</span></button>`;
+  }).join("")}</div>${logo}`;
 }
 function outfit(){
-  const chilly=WEATHER.temp<60?" Chilly, so layer up.":"";
-  const card=([k,h,ph],idx)=>{const i=S.fit[k],n=pool(k,S.occ).length;
-    if(!i)return `<div class="hang"><span class="clip"></span><span class="photo${tint(idx)}"><span class="desc">Nothing tagged for ${S.occ}</span></span><span class="hash">#${h}</span></div>`;
-    return `<button class="hang" data-act="swap" data-v="${k}" aria-label="${i.name}, ${ph}. ${n>1?"Tap to swap.":"No other options."}">
+  const card=(slot,idx)=>{const k=slot.key,i=S.fit[k],n=pool(k).length;
+    if(!i)return `<div class="hang"><span class="clip"></span><span class="photo${tint(idx)}"><span class="desc">Nothing tagged for ${esc(S.occ)} at this formality.</span></span><span class="hash">#${esc(slot.key)}</span></div>`;
+    const swapText=n>1?"Tap to swap.":"No other weather-matched options.";
+    return `<button class="hang" data-act="swap" data-v="${esc(k)}" aria-label="${esc(i.name)}. ${esc(i.alt)} ${swapText}">
       <span class="clip"></span><span class="photo${tint(idx)}">${pic(i)}${n>1?'<span class="chip">⇄ swap</span>':""}</span>
-      <span class="hash">#${h}</span><span class="desc">${i.name}</span></button>`};
+      <span class="hash">#${esc(slot.key)}</span><span class="desc">${esc(i.name)}</span></button>`};
   return `<h1>your ${S.occ.toLowerCase()} fit</h1>
-  <p class="lede"><span aria-hidden="true">${WEATHER.icon}</span> ${WEATHER.temp}°F and ${WEATHER.text}.${chilly}</p>
+  <p class="lede"><span aria-hidden="true">${WEATHER.icon}</span> ${WEATHER.temp}°F and ${WEATHER.text}.</p>
+  <p class="note">Why this outfit: ${esc(S.why)}</p>
   <div class="actions"><button class="pill" data-act="again">New outfit</button>
     <button class="pill solid" data-act="save" ${S.isSaved?"disabled":""}>${S.isSaved?"Saved":"Save outfit"}</button></div>
-  ${S.justSaved?`<p class="note" role="status">Saved. You got dressed in ${S.justSaved} seconds.</p>`:""}
-  <div class="board">${TYPES.map(card).join("")}</div>${logo}`;
+  ${S.justSaved!==null?`<p class="note" role="status">Saved. You got dressed in ${S.justSaved} seconds.</p>`:""}
+  ${S.storageError?`<p class="note" role="alert">${esc(S.storageError)}</p>`:""}
+  <div class="board">${D.slots.map(card).join("")}</div>${logo}`;
 }
 function swap(){
-  const k=S.swap,ph=TYPES.find(t=>t[0]===k)[2];
-  return `<h1>swap your ${ph}</h1><p class="lede">Choose one that works for ${S.occ.toLowerCase()}.</p>
-  ${pool(k,S.occ).map(i=>`<button class="opt" data-act="choose" data-v="${i.id}" ${i.id===S.fit[k].id?'aria-current="true"':""}>
-    <span class="th" aria-hidden="true">${pic(i)}</span><span><b>${i.name}</b>${i.id===S.fit[k].id?"<small>Current pick</small>":""}</span></button>`).join("")}
+  const k=S.swap,ph=slotLabel(k);
+  return `<h1>swap your ${esc(ph)}</h1><p class="lede">Choose one that works for ${esc(S.occ.toLowerCase())}.</p>
+  ${matchingItems(k).map(i=>`<button class="opt" data-act="choose" data-v="${esc(i.id)}" ${i.id===S.fit[k]?.id?'aria-current="true"':""}>
+    <span class="th" aria-hidden="true">${pic(i)}</span><span><b>${esc(i.name)}</b>${i.id===S.fit[k]?.id?"<small>Current pick</small>":""}</span></button>`).join("")}
   <div class="actions"><button class="pill" data-act="cancel">Cancel</button></div>`;
 }
 function saved(){
-  const list=S.saved.length?S.saved.map(s=>`<div class="fit"><span class="hash">#${slug(s.occ)}</span>
+  const list=S.saved.length?S.saved.map(s=>`<div class="fit"><span class="hash">#${esc(slug(s.occ))}</span>
     <div class="strip" aria-hidden="true">${s.items.map(i=>`<span class="th">${pic(i)}</span>`).join("")}</div>
-    <span class="desc">${s.items.map(i=>i.name).join(", ")}<br>Opened to saved in ${s.sec}s</span></div>`).join("")
-   :`<p class="lede">No saved outfits yet. Pick an occasion, then tap Save outfit.</p><div class="actions"><button class="pill solid" data-act="home">Dress me</button></div>`;
-  return `<h1>saved fits</h1><p class="lede">${S.saved.length} saved. They clear when you refresh this prototype.</p>${list}`;
+    <span class="desc">${s.items.map(i=>esc(i.name)).join(", ")}<br>Saved in ${s.sec} seconds</span></div>`).join("")
+   :`<p class="lede">No saved outfits yet. Pick an occasion, then tap Save outfit.</p>`;
+  return `<h1>saved fits</h1><p class="lede">${S.saved.length} saved on this device.</p>
+   ${S.storageError?`<p class="note" role="alert">${esc(S.storageError)}</p>`:""}${list}
+   <div class="actions"><button class="pill" data-act="clear" ${S.saved.length?"":"disabled"}>Clear saved fits</button>
+   ${S.saved.length?"":'<button class="pill solid" data-act="home">Dress me</button>'}</div>`;
 }
 function render(){
+  if(!D)return;
   $("#app").innerHTML={home,outfit,swap,saved}[S.view]();
   $("#nHome").setAttribute("aria-current",S.view!=="saved");
   $("#nSaved").setAttribute("aria-current",S.view==="saved");
   $("#nSaved").textContent=S.saved.length?`Saved fits (${S.saved.length})`:"Saved fits";
+  $("#nHome").disabled=false;$("#nSaved").disabled=false;
   if(S.view!=="outfit")window.scrollTo(0,0);
 }
 
+function loadSaved(){
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY);
+  if(!raw)return [];
+  const records=JSON.parse(raw);
+  if(!Array.isArray(records))throw new Error("Saved fits have an unexpected format.");
+  return records.map(record=>{
+   if(!record||typeof record.occ!=="string"||!Array.isArray(record.items)||!Number.isFinite(record.sec))
+    throw new Error("A saved fit is incomplete.");
+   const items=record.items.map(id=>D.items.find(item=>item.id===id));
+   if(items.some(item=>!item))throw new Error("A saved fit refers to an item that is no longer in the closet.");
+   return {occ:record.occ,items,sec:record.sec};
+  });
+ }catch(error){
+  S.storageError="Saved fits couldn't be loaded from this device. You can clear them and save again.";
+  return [];
+ }
+}
+function persistSaved(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(S.saved.map(s=>({occ:s.occ,items:s.items.map(i=>i.id),sec:s.sec}))));
+  S.storageError="";
+  return true;
+ }catch(error){
+  S.storageError="This fit is visible for now, but couldn't be saved on this device.";
+  return false;
+ }
+}
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-act]");if(!b)return;
   const a=b.dataset.act,v=b.dataset.v;
   if(a==="occ"){S.occ=v;S.t0=Date.now();makeFit();S.view="outfit"}
-  else if(a==="swap"){if(pool(v,S.occ).length>1){S.swap=v;S.view="swap"}}
-  else if(a==="choose"){S.fit[S.swap]=C[+v];S.isSaved=false;S.justSaved=null;S.view="outfit"}
+  else if(a==="swap"){if(pool(v).length>1){S.swap=v;S.view="swap"}}
+  else if(a==="choose"){const item=D.items.find(i=>i.id===v);if(item){S.fit[S.swap]=item;S.isSaved=false;S.justSaved=null;S.view="outfit"}}
   else if(a==="cancel"){S.view="outfit"}
   else if(a==="again"){makeFit()}
   else if(a==="save"){const sec=Math.round((Date.now()-S.t0)/1000);
-    S.saved.unshift({occ:S.occ,items:TYPES.map(([k])=>S.fit[k]).filter(Boolean),sec});S.isSaved=true;S.justSaved=sec}
-  else if(a==="home"){S.view="home";S.t0=Date.now();S.justSaved=null}
+    S.saved.unshift({occ:S.occ,items:D.slots.map(slot=>S.fit[slot.key]).filter(Boolean),sec});
+    S.isSaved=persistSaved();S.justSaved=sec}
+  else if(a==="clear"){
+   S.saved=[];
+   try{localStorage.removeItem(STORAGE_KEY);S.storageError=""}
+   catch(error){S.storageError="Saved fits couldn't be cleared from this device."}
+  }
+  else if(a==="home"){S.view="home";S.justSaved=null}
   else if(a==="saved"){S.view="saved"}
   render();
 });
-render();
+async function start(){
+ try{
+  const response=await fetch("closet.json");
+  if(!response.ok)throw new Error("The closet file could not be loaded.");
+  const closet=await response.json();
+  if(!Array.isArray(closet.slots)||!Array.isArray(closet.occasions)||!Array.isArray(closet.items))
+   throw new Error("The closet file is missing required data.");
+  D=closet;
+  S.saved=loadSaved();
+  render();
+ }catch(error){
+  $("#app").innerHTML="<h1>closet unavailable</h1><p class=\"lede\">We couldn't load your closet. Check that closet.json is available, then refresh the page.</p>";
+ }
+}
+start();
 </script>
 </body>
 </html>

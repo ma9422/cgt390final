@@ -84,7 +84,7 @@
    "warmth": 1,
    "color": "#ffffff",
    "alt": "White t-shirt with a cat typing on a laptop and the text hiiiii :3",
-   "img": "img/tee.jpg"
+   "img": "img/closet/tee.jpg"
   },
   {
    "id": "black-lace-up-denim-shorts",
@@ -97,7 +97,7 @@
    "warmth": 1,
    "color": "#444444",
    "alt": "Black micro denim shorts with lace-up sides and zip pockets",
-   "img": "img/shorts.jpg"
+   "img": "img/closet/shorts.jpg"
   },
   {
    "id": "black-platform-flare-boots",
@@ -112,7 +112,7 @@
    "warmth": 2,
    "color": "#333333",
    "alt": "Black chunky platform boots with a flared folded leg",
-   "img": "img/boots.jpg"
+   "img": "img/closet/boots.jpg"
   },
   {
    "id": "black-square-glasses",
@@ -130,7 +130,7 @@
    "warmth": 1,
    "color": "#111111",
    "alt": "Black square-frame eyeglasses",
-   "img": "img/glasses.jpg"
+   "img": "img/closet/glasses.jpg"
   },
   {
    "id": "black-patent-shoulder-bag",
@@ -146,7 +146,7 @@
    "warmth": 1,
    "color": "#222222",
    "alt": "Black patent leather shoulder bag with buckle straps and ring hardware",
-   "img": "img/bag.jpg"
+   "img": "img/closet/bag.jpg"
   },
   {
    "id": "skull-star-raccoon-charm",
@@ -161,7 +161,7 @@
    "warmth": 1,
    "color": "#dcdce6",
    "alt": "Silver skull and star bag charm with a striped raccoon-tail keychain",
-   "img": "img/charm.jpg"
+   "img": "img/closet/charm.jpg"
   },
   {
    "id": "black-buttoned-vest",
