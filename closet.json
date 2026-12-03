@@ -637,6 +637,175 @@
    "color": "#f4f4f4",
    "alt": "White drawstring sweatpants with a gold and black Purdue P patch on the thigh",
    "img": "img/closet/purdue-white-sweatpants.png"
+  },
+  {
+   "id": "cream-87-zip-hoodie",
+   "name": "Cream zip-up hoodie with 87",
+   "type": "top",
+   "occasions": [
+    "Class",
+    "Game Day"
+   ],
+   "formality": 1,
+   "warmth": 3,
+   "color": "#d8d3c8",
+   "alt": "Cream zip-up hoodie with a navy 87 patch and arched letters across the chest",
+   "img": "img/closet/cream-87-zip-hoodie.png"
+  },
+  {
+   "id": "black-toggle-zip-hoodie",
+   "name": "Black toggle zip hoodie",
+   "type": "top",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Game Day"
+   ],
+   "formality": 1,
+   "warmth": 3,
+   "color": "#2e2e33",
+   "alt": "Washed black waffle-knit zip hoodie with beige knotted toggle closures",
+   "img": "img/closet/black-toggle-zip-hoodie.png"
+  },
+  {
+   "id": "dark-wide-leg-jeans",
+   "name": "Dark wide-leg jeans",
+   "type": "bottom",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 2,
+   "color": "#2b3550",
+   "alt": "Dark raw denim wide-leg jeans with a cuffed hem",
+   "img": "img/closet/dark-wide-leg-jeans.png"
+  },
+  {
+   "id": "gray-sweatpants-plaid-boxers",
+   "name": "Gray sweatpants with plaid boxers",
+   "type": "bottom",
+   "occasions": [
+    "Class",
+    "Game Day"
+   ],
+   "formality": 1,
+   "warmth": 2,
+   "color": "#a9a9ad",
+   "alt": "Gray wide-leg sweatpants with a plaid boxer waistband peeking out the top",
+   "img": "img/closet/gray-sweatpants-plaid-boxers.png"
+  },
+  {
+   "id": "white-navy-high-top-sneakers",
+   "name": "White and navy high-top sneakers",
+   "type": "shoes",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Game Day"
+   ],
+   "formality": 1,
+   "warmth": 2,
+   "color": "#f2f0ea",
+   "alt": "Pair of white leather high-top sneakers with navy swooshes and navy ankle lining",
+   "img": "img/closet/white-navy-high-top-sneakers.png"
+  },
+  {
+   "id": "black-shearling-boots",
+   "name": "Black shearling boots",
+   "type": "shoes",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Game Day"
+   ],
+   "formality": 1,
+   "warmth": 3,
+   "color": "#1c1c1c",
+   "alt": "Black suede short boots with shearling lining and silver cross plates",
+   "img": "img/closet/black-shearling-boots.png"
+  },
+  {
+   "id": "black-chunky-rectangular-glasses",
+   "name": "Black chunky rectangular glasses",
+   "type": "head",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Interview",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "color": "#111111",
+   "alt": "Thick black rectangular eyeglasses with silver studs on the temples",
+   "img": "img/closet/black-chunky-rectangular-glasses.png"
+  },
+  {
+   "id": "black-knit-beanie",
+   "name": "Black knit beanie",
+   "type": "head",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Game Day"
+   ],
+   "formality": 1,
+   "warmth": 3,
+   "color": "#1c1c1c",
+   "alt": "Black knit beanie with a large gray oval logo",
+   "img": "img/closet/black-knit-beanie.png"
+  },
+  {
+   "id": "union-jack-backpack",
+   "name": "Union Jack backpack",
+   "type": "bag",
+   "occasions": [
+    "Class",
+    "Game Day"
+   ],
+   "formality": 1,
+   "warmth": 1,
+   "color": "#1d2a4a",
+   "alt": "Navy backpack printed with a faded red, white and blue Union Jack flag",
+   "img": "img/closet/union-jack-backpack.png"
+  },
+  {
+   "id": "olive-leather-shoulder-bag",
+   "name": "Olive leather shoulder bag",
+   "type": "bag",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "color": "#3a3f36",
+   "alt": "Dark olive leather shoulder bag with a metal-framed strap and zipper pulls",
+   "img": "img/closet/olive-leather-shoulder-bag.png"
+  },
+  {
+   "id": "silver-bangle-stack",
+   "name": "Silver bangle stack",
+   "type": "extra",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "color": "#c8c8d0",
+   "alt": "Stack of silver bangles, some with white beads and clear stones",
+   "img": "img/closet/silver-bangle-stack.png"
   }
  ]
 }
