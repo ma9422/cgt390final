@@ -595,6 +595,48 @@
    "color": "#dddddd",
    "alt": "Thin rectangular glasses with clear frames",
    "img": "img/closet/clear-rectangular-glasses.png"
+  },
+  {
+   "id": "purdue-camo-hoodie",
+   "name": "Purdue camo hoodie",
+   "type": "top",
+   "occasions": [
+    "Game Day",
+    "Class"
+   ],
+   "formality": 1,
+   "warmth": 3,
+   "color": "#bdb8a6",
+   "alt": "Camouflage hoodie with PURDUE in black arched letters and a black star on the hood",
+   "img": "img/closet/purdue-camo-hoodie.png"
+  },
+  {
+   "id": "purdue-camo-sweatpants",
+   "name": "Purdue camo sweatpants",
+   "type": "bottom",
+   "occasions": [
+    "Game Day",
+    "Class"
+   ],
+   "formality": 1,
+   "warmth": 2,
+   "color": "#b9b3a2",
+   "alt": "Camouflage sweatpants with a black and gold Purdue P patch on the thigh",
+   "img": "img/closet/purdue-camo-sweatpants.png"
+  },
+  {
+   "id": "purdue-white-sweatpants",
+   "name": "Purdue white sweatpants",
+   "type": "bottom",
+   "occasions": [
+    "Game Day",
+    "Class"
+   ],
+   "formality": 1,
+   "warmth": 2,
+   "color": "#f4f4f4",
+   "alt": "White drawstring sweatpants with a gold and black Purdue P patch on the thigh",
+   "img": "img/closet/purdue-white-sweatpants.png"
   }
  ]
 }
