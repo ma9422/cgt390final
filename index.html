@@ -118,13 +118,17 @@ function makeFit(){
  D.slots.forEach(slot=>{
   const options=weatherPool(slot.key);
   const alternatives=options.filter(item=>item.id!==previousFit[slot.key]?.id);
-  S.fit[slot.key]=pick(alternatives.length?alternatives:options);
+  const allAlternatives=matchingItems(slot.key).filter(item=>item.id!==previousFit[slot.key]?.id);
+  S.fit[slot.key]=pick(alternatives.length?alternatives:allAlternatives.length?allAlternatives:options);
  });
  S.fitOcc=S.occ;
  const warmSlots=D.slots.filter(slot=>WEATHER.temp<60&&(slot.key==="top"||slot.key==="extra")&&matchingItems(slot.key).some(i=>i.warmth>=2));
- S.why=warmSlots.length
-  ?`Picked a warmer ${warmSlots.map(slot=>slot.key).join(" and ")} because it's ${WEATHER.temp}°F.`
-  :`No warmer top or extra matches these tags at ${WEATHER.temp}°F.`;
+ const warmPicks=warmSlots.filter(slot=>S.fit[slot.key]?.warmth>=2);
+ S.why=warmPicks.length
+  ?`Picked a warmer ${warmPicks.map(slot=>slot.key).join(" and ")} because it's ${WEATHER.temp}°F.`
+  :warmSlots.length
+   ?`No other warmer top or extra option was available, so this fit uses a lighter match.`
+   :`No warmer top or extra matches these tags at ${WEATHER.temp}°F.`;
  S.isSaved=false;S.justSaved=null;
 }
 const pic=i=>{
