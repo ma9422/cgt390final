@@ -32,42 +32,74 @@
    "formality": [
     1,
     2
-   ]
+   ],
+   "dressCode": {}
   },
   {
    "name": "Night Out",
    "formality": [
     1,
     3
-   ]
+   ],
+   "dressCode": {}
   },
   {
    "name": "Dinner",
    "formality": [
     2,
     3
-   ]
+   ],
+   "dressCode": {
+    "minFormality": 2,
+    "coverage": [
+     "full",
+     "moderate"
+    ]
+   }
   },
   {
    "name": "Date",
    "formality": [
     2,
     3
-   ]
+   ],
+   "dressCode": {
+    "minFormality": 2
+   }
   },
   {
    "name": "Interview",
    "formality": [
     2,
     3
-   ]
+   ],
+   "dressCode": {
+    "minFormality": 2,
+    "top": {
+     "sleeve": [
+      "short",
+      "long"
+     ]
+    },
+    "bottom": {
+     "length": [
+      "knee",
+      "full"
+     ]
+    },
+    "coverage": [
+     "full",
+     "moderate"
+    ]
+   }
   },
   {
    "name": "Game Day",
    "formality": [
     1,
     2
-   ]
+   ],
+   "dressCode": {}
   }
  ],
  "items": [
@@ -84,7 +116,9 @@
    "warmth": 1,
    "color": "#ffffff",
    "alt": "White t-shirt with a cat typing on a laptop and the text hiiiii :3",
-   "img": "img/closet/tee.jpg"
+   "img": "img/closet/tee.jpg",
+   "sleeve": "short",
+   "coverage": "moderate"
   },
   {
    "id": "black-lace-up-denim-shorts",
@@ -97,7 +131,9 @@
    "warmth": 1,
    "color": "#444444",
    "alt": "Black micro denim shorts with lace-up sides and zip pockets",
-   "img": "img/closet/shorts.jpg"
+   "img": "img/closet/shorts.jpg",
+   "length": "mini",
+   "coverage": "revealing"
   },
   {
    "id": "black-platform-flare-boots",
@@ -112,7 +148,8 @@
    "warmth": 2,
    "color": "#333333",
    "alt": "Black chunky platform boots with a flared folded leg",
-   "img": "img/closet/boots.jpg"
+   "img": "img/closet/boots.jpg",
+   "coverage": "full"
   },
   {
    "id": "black-square-glasses",
@@ -130,7 +167,8 @@
    "warmth": 1,
    "color": "#111111",
    "alt": "Black square-frame eyeglasses",
-   "img": "img/closet/glasses.jpg"
+   "img": "img/closet/glasses.jpg",
+   "coverage": "full"
   },
   {
    "id": "black-patent-shoulder-bag",
@@ -147,7 +185,8 @@
    "warmth": 1,
    "color": "#222222",
    "alt": "Black patent leather shoulder bag with buckle straps and ring hardware",
-   "img": "img/closet/bag.jpg"
+   "img": "img/closet/bag.jpg",
+   "coverage": "full"
   },
   {
    "id": "skull-star-raccoon-charm",
@@ -162,7 +201,8 @@
    "warmth": 1,
    "color": "#dcdce6",
    "alt": "Silver skull and star bag charm with a striped raccoon-tail keychain",
-   "img": "img/closet/charm.jpg"
+   "img": "img/closet/charm.jpg",
+   "coverage": "full"
   },
   {
    "id": "black-buttoned-vest",
@@ -178,7 +218,9 @@
    "warmth": 1,
    "color": "#1c1c1c",
    "alt": "Black sleeveless vest with a high neck and brown buttons down the front",
-   "img": "img/closet/black-buttoned-vest.png"
+   "img": "img/closet/black-buttoned-vest.png",
+   "sleeve": "none",
+   "coverage": "moderate"
   },
   {
    "id": "black-plaid-pleated-mini-skirt",
@@ -196,7 +238,9 @@
    "warmth": 1,
    "color": "#2a2a2e",
    "alt": "Black plaid pleated mini skirt with a black ribbon belt",
-   "img": "img/closet/black-plaid-pleated-mini-skirt.png"
+   "img": "img/closet/black-plaid-pleated-mini-skirt.png",
+   "length": "mini",
+   "coverage": "revealing"
   },
   {
    "id": "gray-ribbed-socks",
@@ -210,7 +254,8 @@
    "warmth": 3,
    "color": "#b5b5b5",
    "alt": "Pair of chunky gray ribbed crew socks",
-   "img": "img/closet/gray-ribbed-socks.png"
+   "img": "img/closet/gray-ribbed-socks.png",
+   "coverage": "moderate"
   },
   {
    "id": "black-rectangular-glasses",
@@ -228,7 +273,8 @@
    "warmth": 1,
    "color": "#111111",
    "alt": "Black rectangular eyeglasses",
-   "img": "img/closet/black-rectangular-glasses.png"
+   "img": "img/closet/black-rectangular-glasses.png",
+   "coverage": "full"
   },
   {
    "id": "silver-link-watch",
@@ -244,7 +290,8 @@
    "warmth": 1,
    "color": "#c8c8d0",
    "alt": "Slim silver watch with a chunky link bracelet",
-   "img": "img/closet/silver-link-watch.png"
+   "img": "img/closet/silver-link-watch.png",
+   "coverage": "full"
   },
   {
    "id": "pink-black-strap-sneakers",
@@ -259,7 +306,8 @@
    "warmth": 1,
    "color": "#f0b6c8",
    "alt": "Pale pink low sneakers with black double straps and lace trim",
-   "img": "img/closet/pink-black-strap-sneakers.png"
+   "img": "img/closet/pink-black-strap-sneakers.png",
+   "coverage": "full"
   },
   {
    "id": "pink-leather-handbag",
@@ -276,7 +324,8 @@
    "warmth": 1,
    "color": "#f2b8cc",
    "alt": "Pale pink leather handbag with two top handles and silver hardware",
-   "img": "img/closet/pink-leather-handbag.png"
+   "img": "img/closet/pink-leather-handbag.png",
+   "coverage": "full"
   },
   {
    "id": "black-wool-beret",
@@ -292,7 +341,8 @@
    "warmth": 2,
    "color": "#111111",
    "alt": "Black wool beret with a small logo pin",
-   "img": "img/closet/black-wool-beret.png"
+   "img": "img/closet/black-wool-beret.png",
+   "coverage": "full"
   },
   {
    "id": "pink-striped-bow-blouse",
@@ -308,7 +358,9 @@
    "warmth": 1,
    "color": "#efc8d8",
    "alt": "Pale pink pinstriped short-sleeve blouse with a lace collar and black bow",
-   "img": "img/closet/pink-striped-bow-blouse.png"
+   "img": "img/closet/pink-striped-bow-blouse.png",
+   "sleeve": "short",
+   "coverage": "moderate"
   },
   {
    "id": "pink-quilted-shoulder-bag",
@@ -325,7 +377,8 @@
    "warmth": 1,
    "color": "#f2b8cc",
    "alt": "Pink quilted shoulder bag with black rolled handles and a large black logo",
-   "img": "img/closet/pink-quilted-shoulder-bag.png"
+   "img": "img/closet/pink-quilted-shoulder-bag.png",
+   "coverage": "full"
   },
   {
    "id": "black-lace-bow-mini-skirt",
@@ -339,7 +392,9 @@
    "warmth": 1,
    "color": "#1c1c1c",
    "alt": "Black floral lace mini skirt with cream lace trim and pink bows",
-   "img": "img/closet/black-lace-bow-mini-skirt.png"
+   "img": "img/closet/black-lace-bow-mini-skirt.png",
+   "length": "mini",
+   "coverage": "revealing"
   },
   {
    "id": "pale-pink-fold-over-boots",
@@ -355,7 +410,8 @@
    "warmth": 2,
    "color": "#ecd6df",
    "alt": "Pale pink wedge ankle boots with a folded cuff and silver padlock charm",
-   "img": "img/closet/pale-pink-fold-over-boots.png"
+   "img": "img/closet/pale-pink-fold-over-boots.png",
+   "coverage": "full"
   },
   {
    "id": "black-lace-thigh-high-socks",
@@ -369,7 +425,8 @@
    "warmth": 2,
    "color": "#111111",
    "alt": "Black knit thigh-high socks with lace tops and ribbon ties",
-   "img": "img/closet/black-lace-thigh-high-socks.png"
+   "img": "img/closet/black-lace-thigh-high-socks.png",
+   "coverage": "revealing"
   },
   {
    "id": "cream-embroidered-cami",
@@ -384,7 +441,9 @@
    "warmth": 1,
    "color": "#f0e8d8",
    "alt": "Cream satin camisole with silver floral embroidery and thin straps",
-   "img": "img/closet/cream-embroidered-cami.png"
+   "img": "img/closet/cream-embroidered-cami.png",
+   "sleeve": "none",
+   "coverage": "revealing"
   },
   {
    "id": "dark-oval-sunglasses",
@@ -399,7 +458,8 @@
    "warmth": 1,
    "color": "#2a1c1c",
    "alt": "Oversized round black sunglasses with dark lenses",
-   "img": "img/closet/dark-oval-sunglasses.png"
+   "img": "img/closet/dark-oval-sunglasses.png",
+   "coverage": "full"
   },
   {
    "id": "brown-floral-claw-clip",
@@ -415,7 +475,8 @@
    "warmth": 1,
    "color": "#4a3028",
    "alt": "Brown glossy hair claw clip with a cream flower and gold initial",
-   "img": "img/closet/brown-floral-claw-clip.png"
+   "img": "img/closet/brown-floral-claw-clip.png",
+   "coverage": "full"
   },
   {
    "id": "gold-knot-earrings",
@@ -432,7 +493,8 @@
    "warmth": 1,
    "color": "#d9b45a",
    "alt": "Pair of gold knot stud earrings",
-   "img": "img/closet/gold-knot-earrings.png"
+   "img": "img/closet/gold-knot-earrings.png",
+   "coverage": "full"
   },
   {
    "id": "brown-eyelet-mini-skirt",
@@ -449,7 +511,9 @@
    "warmth": 1,
    "color": "#4a3a3e",
    "alt": "Dark brown wool mini skirt with scalloped eyelet embroidery at the hem",
-   "img": "img/closet/brown-eyelet-mini-skirt.png"
+   "img": "img/closet/brown-eyelet-mini-skirt.png",
+   "length": "mini",
+   "coverage": "revealing"
   },
   {
    "id": "burgundy-ballet-flats",
@@ -465,7 +529,8 @@
    "warmth": 1,
    "color": "#6b1e2e",
    "alt": "Burgundy leather ballet flats with small bows",
-   "img": "img/closet/burgundy-ballet-flats.png"
+   "img": "img/closet/burgundy-ballet-flats.png",
+   "coverage": "full"
   },
   {
    "id": "gray-angel-graphic-tee",
@@ -481,7 +546,9 @@
    "warmth": 1,
    "color": "#9fa5ad",
    "alt": "Gray fitted t-shirt printed with three vintage angels holding stars",
-   "img": "img/closet/gray-angel-graphic-tee.png"
+   "img": "img/closet/gray-angel-graphic-tee.png",
+   "sleeve": "short",
+   "coverage": "moderate"
   },
   {
    "id": "brown-tweed-lace-mini-skirt",
@@ -498,7 +565,9 @@
    "warmth": 2,
    "color": "#6b5a4a",
    "alt": "Brown herringbone tweed mini skirt with white lace trim and a heart buckle belt",
-   "img": "img/closet/brown-tweed-lace-mini-skirt.png"
+   "img": "img/closet/brown-tweed-lace-mini-skirt.png",
+   "length": "mini",
+   "coverage": "revealing"
   },
   {
    "id": "denim-baguette-bag",
@@ -514,7 +583,8 @@
    "warmth": 1,
    "color": "#7e94b0",
    "alt": "Blue denim baguette shoulder bag with a leather strap and snakeskin clasp",
-   "img": "img/closet/denim-baguette-bag.png"
+   "img": "img/closet/denim-baguette-bag.png",
+   "coverage": "full"
   },
   {
    "id": "silver-cuff-ring",
@@ -529,7 +599,8 @@
    "warmth": 1,
    "color": "#c8c8d0",
    "alt": "Wide polished silver cuff ring",
-   "img": "img/closet/silver-cuff-ring.png"
+   "img": "img/closet/silver-cuff-ring.png",
+   "coverage": "full"
   },
   {
    "id": "black-denim-flower-slides",
@@ -544,7 +615,8 @@
    "warmth": 1,
    "color": "#1f2a38",
    "alt": "Black denim kitten-heel slides with a camellia flower on each strap",
-   "img": "img/closet/black-denim-flower-slides.png"
+   "img": "img/closet/black-denim-flower-slides.png",
+   "coverage": "full"
   },
   {
    "id": "silver-star-drop-earrings",
@@ -559,7 +631,8 @@
    "warmth": 1,
    "color": "#c8c8d0",
    "alt": "Pair of silver drop earrings with stars and gray stones",
-   "img": "img/closet/silver-star-drop-earrings.png"
+   "img": "img/closet/silver-star-drop-earrings.png",
+   "coverage": "full"
   },
   {
    "id": "silver-flower-ring",
@@ -576,7 +649,8 @@
    "warmth": 1,
    "color": "#c8c8d0",
    "alt": "Small silver outline flower ring",
-   "img": "img/closet/silver-flower-ring.png"
+   "img": "img/closet/silver-flower-ring.png",
+   "coverage": "full"
   },
   {
    "id": "clear-rectangular-glasses",
@@ -594,7 +668,8 @@
    "warmth": 1,
    "color": "#dddddd",
    "alt": "Thin rectangular glasses with clear frames",
-   "img": "img/closet/clear-rectangular-glasses.png"
+   "img": "img/closet/clear-rectangular-glasses.png",
+   "coverage": "full"
   },
   {
    "id": "purdue-camo-hoodie",
@@ -608,7 +683,9 @@
    "warmth": 3,
    "color": "#bdb8a6",
    "alt": "Camouflage hoodie with PURDUE in black arched letters and a black star on the hood",
-   "img": "img/closet/purdue-camo-hoodie.png"
+   "img": "img/closet/purdue-camo-hoodie.png",
+   "sleeve": "long",
+   "coverage": "full"
   },
   {
    "id": "purdue-camo-sweatpants",
@@ -622,7 +699,9 @@
    "warmth": 2,
    "color": "#b9b3a2",
    "alt": "Camouflage sweatpants with a black and gold Purdue P patch on the thigh",
-   "img": "img/closet/purdue-camo-sweatpants.png"
+   "img": "img/closet/purdue-camo-sweatpants.png",
+   "length": "full",
+   "coverage": "full"
   },
   {
    "id": "purdue-white-sweatpants",
@@ -636,7 +715,9 @@
    "warmth": 2,
    "color": "#f4f4f4",
    "alt": "White drawstring sweatpants with a gold and black Purdue P patch on the thigh",
-   "img": "img/closet/purdue-white-sweatpants.png"
+   "img": "img/closet/purdue-white-sweatpants.png",
+   "length": "full",
+   "coverage": "full"
   },
   {
    "id": "cream-87-zip-hoodie",
@@ -650,7 +731,9 @@
    "warmth": 3,
    "color": "#d8d3c8",
    "alt": "Cream zip-up hoodie with a navy 87 patch and arched letters across the chest",
-   "img": "img/closet/cream-87-zip-hoodie.png"
+   "img": "img/closet/cream-87-zip-hoodie.png",
+   "sleeve": "long",
+   "coverage": "full"
   },
   {
    "id": "black-toggle-zip-hoodie",
@@ -665,7 +748,9 @@
    "warmth": 3,
    "color": "#2e2e33",
    "alt": "Washed black waffle-knit zip hoodie with beige knotted toggle closures",
-   "img": "img/closet/black-toggle-zip-hoodie.png"
+   "img": "img/closet/black-toggle-zip-hoodie.png",
+   "sleeve": "long",
+   "coverage": "full"
   },
   {
    "id": "dark-wide-leg-jeans",
@@ -681,7 +766,9 @@
    "warmth": 2,
    "color": "#2b3550",
    "alt": "Dark raw denim wide-leg jeans with a cuffed hem",
-   "img": "img/closet/dark-wide-leg-jeans.png"
+   "img": "img/closet/dark-wide-leg-jeans.png",
+   "length": "full",
+   "coverage": "full"
   },
   {
    "id": "gray-sweatpants-plaid-boxers",
@@ -695,7 +782,9 @@
    "warmth": 2,
    "color": "#a9a9ad",
    "alt": "Gray wide-leg sweatpants with a plaid boxer waistband peeking out the top",
-   "img": "img/closet/gray-sweatpants-plaid-boxers.png"
+   "img": "img/closet/gray-sweatpants-plaid-boxers.png",
+   "length": "full",
+   "coverage": "revealing"
   },
   {
    "id": "white-navy-high-top-sneakers",
@@ -710,7 +799,8 @@
    "warmth": 2,
    "color": "#f2f0ea",
    "alt": "Pair of white leather high-top sneakers with navy swooshes and navy ankle lining",
-   "img": "img/closet/white-navy-high-top-sneakers.png"
+   "img": "img/closet/white-navy-high-top-sneakers.png",
+   "coverage": "full"
   },
   {
    "id": "black-shearling-boots",
@@ -725,7 +815,8 @@
    "warmth": 3,
    "color": "#1c1c1c",
    "alt": "Black suede short boots with shearling lining and silver cross plates",
-   "img": "img/closet/black-shearling-boots.png"
+   "img": "img/closet/black-shearling-boots.png",
+   "coverage": "full"
   },
   {
    "id": "black-chunky-rectangular-glasses",
@@ -743,7 +834,8 @@
    "warmth": 1,
    "color": "#111111",
    "alt": "Thick black rectangular eyeglasses with silver studs on the temples",
-   "img": "img/closet/black-chunky-rectangular-glasses.png"
+   "img": "img/closet/black-chunky-rectangular-glasses.png",
+   "coverage": "full"
   },
   {
    "id": "black-knit-beanie",
@@ -758,7 +850,8 @@
    "warmth": 3,
    "color": "#1c1c1c",
    "alt": "Black knit beanie with a large gray oval logo",
-   "img": "img/closet/black-knit-beanie.png"
+   "img": "img/closet/black-knit-beanie.png",
+   "coverage": "full"
   },
   {
    "id": "union-jack-backpack",
@@ -772,7 +865,8 @@
    "warmth": 1,
    "color": "#1d2a4a",
    "alt": "Navy backpack printed with a faded red, white and blue Union Jack flag",
-   "img": "img/closet/union-jack-backpack.png"
+   "img": "img/closet/union-jack-backpack.png",
+   "coverage": "full"
   },
   {
    "id": "olive-leather-shoulder-bag",
@@ -788,7 +882,8 @@
    "warmth": 1,
    "color": "#3a3f36",
    "alt": "Dark olive leather shoulder bag with a metal-framed strap and zipper pulls",
-   "img": "img/closet/olive-leather-shoulder-bag.png"
+   "img": "img/closet/olive-leather-shoulder-bag.png",
+   "coverage": "full"
   },
   {
    "id": "silver-bangle-stack",
@@ -805,7 +900,8 @@
    "warmth": 1,
    "color": "#c8c8d0",
    "alt": "Stack of silver bangles, some with white beads and clear stones",
-   "img": "img/closet/silver-bangle-stack.png"
+   "img": "img/closet/silver-bangle-stack.png",
+   "coverage": "full"
   }
  ]
 }

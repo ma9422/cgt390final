@@ -1,10 +1,21 @@
 # Closet Outfit Menu
 
-A mobile-first outfit picker built as a static HTML app.
+A mobile-first outfit picker with a closet-aware AI stylist.
 
-Serve the repository locally (the app loads `closet.json` with `fetch`, so opening
-`index.html` directly is not supported):
+Run the app with Node.js. The server serves the page and proxies stylist requests
+to OpenAI, so opening `index.html` directly or using a static-only server is not
+supported:
 
 ```bash
-python3 -m http.server 4173
+node server.js
+```
+
+Set `OPENAI_API_KEY` in the server environment before starting it. The optional
+`OPENAI_MODEL` environment variable selects a model; it defaults to
+`gpt-4o-mini`. Keep the API key out of browser code and source control.
+
+Run the automated checks with:
+
+```bash
+node --test
 ```

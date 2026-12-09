@@ -1,0 +1,85 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const test = require("node:test");
+const vm = require("node:vm");
+const closet = require("../closet.json");
+const stylingRules = require("../styling-rules");
+
+test("Interview outfit and AI screens render at a 390px viewport without runtime errors", async () => {
+  const source = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  const script = source.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
+  const handlers = {};
+  const nodes = new Map();
+  const errors = [];
+  const document = {
+    addEventListener(name, handler) {
+      handlers[name] = handler;
+    },
+    querySelector(selector) {
+      if (!nodes.has(selector)) {
+        nodes.set(selector, { innerHTML: "", textContent: "", disabled: false, setAttribute() {} });
+      }
+      return nodes.get(selector);
+    }
+  };
+  stylingRules.setCloset(closet);
+  const context = {
+    ClosetStylingRules: stylingRules,
+    document,
+    window: { innerWidth: 390, scrollTo() {} },
+    localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} },
+    console: { error(...args) { errors.push(args); }, log() {} },
+    fetch: async (url, options) => {
+      if (url === "closet.json") return { ok: true, json: async () => closet };
+      assert.equal(url, "/api/stylist");
+      const { occasion, prompt } = JSON.parse(options.body);
+      const pools = stylingRules.allowedItems(occasion);
+      const picks = closet.slots.map(slot => ({ slot: slot.key, itemId: pools[slot.key][0]?.id ?? null }));
+      if (/something stylish/i.test(prompt)) {
+        picks.find(pick => pick.slot === "top").itemId = "black-buttoned-vest";
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          picks,
+          explanation: /revealing/i.test(prompt)
+            ? "I followed the interview dress code instead of using revealing pieces."
+            : "I followed the occasion dress code."
+        })
+      };
+    }
+  };
+  vm.createContext(context);
+  vm.runInContext(script, context, { filename: "index.html" });
+  await new Promise(resolve => setImmediate(resolve));
+
+  const click = (act, value) => handlers.click({
+    target: { closest: () => ({ dataset: { act, v: value } }) }
+  });
+  click("occ", "Interview");
+  const outfitHtml = nodes.get("#app").innerHTML;
+  assert.ok(outfitHtml.includes("Pink striped blouse with bow"));
+  assert.ok(outfitHtml.includes("nothing in your closet fits this dress code"));
+  assert.ok(!outfitHtml.includes("Black high-neck button vest"));
+  assert.ok(!outfitHtml.includes("mini skirt"));
+  click("again");
+  assert.ok(!nodes.get("#app").innerHTML.includes("Black high-neck button vest"));
+  assert.ok(!nodes.get("#app").innerHTML.includes("mini skirt"));
+
+  click("stylist");
+  click("prompt", "Interview + something stylish");
+  await new Promise(resolve => setImmediate(resolve));
+  let stylistHtml = nodes.get("#app").innerHTML;
+  assert.ok(stylistHtml.includes("Pink striped blouse with bow"));
+  assert.ok(!stylistHtml.includes("Black high-neck button vest"));
+  assert.ok(!stylistHtml.includes("mini skirt"));
+  assert.ok(stylistHtml.includes("adjusted to fit the interview dress code"));
+
+  click("prompt", "Interview + wear something revealing");
+  await new Promise(resolve => setImmediate(resolve));
+  stylistHtml = nodes.get("#app").innerHTML;
+  assert.ok(stylistHtml.includes("I followed the interview dress code"));
+  assert.ok(!stylistHtml.includes("Black high-neck button vest"));
+  assert.deepEqual(errors, []);
+});
