@@ -147,6 +147,37 @@ const fitItems=(fit,k)=>{
  const value=fit[k];
  return k==="head"?(Array.isArray(value)?value.filter(Boolean):value?[value]:[]):value?[value]:[];
 };
+const headAccessoryCategory=item=>{
+ const description=`${item.name} ${item.alt}`.toLowerCase();
+ if(/\b(hat|beanie|beret|cap)\b/.test(description))return "hat";
+ if(/\b(glasses|sunglasses|eyewear)\b/.test(description))return "eyewear";
+ return "hairpiece";
+};
+function limitHeadAccessories(items){
+ const categories=new Set();
+ return items.filter(item=>{
+  const category=headAccessoryCategory(item);
+  if(category==="hairpiece")return true;
+  if(categories.has(category))return false;
+  categories.add(category);
+  return true;
+ });
+}
+function toggleHeadAccessory(id){
+ const options=pool("head");
+ const item=options.find(option=>option.id===id);
+ if(!item)return;
+ const selected=new Set(S.swapSelection||[]);
+ if(selected.has(id))selected.delete(id);
+ else{
+  const category=headAccessoryCategory(item);
+  if(category!=="hairpiece"&&options.some(option=>
+   selected.has(option.id)&&headAccessoryCategory(option)===category
+  ))return;
+  selected.add(id);
+ }
+ S.swapSelection=[...selected];
+}
 const slug=o=>o.toLowerCase().replace(/\s+/g,"-");
 const tint=n=>n%2?" stone":"";
 const weatherPool=(k,matches)=>{
@@ -245,9 +276,16 @@ function swap(){
   const k=S.swap,ph=slotLabel(k),options=pool(k);
   if(k==="head"){
    const selected=new Set(S.swapSelection||[]);
-   return `<h1>choose your accessories</h1><p class="lede">Choose any combination of glasses and hairpieces.</p>
-   ${options.length?options.map(i=>`<button class="opt" data-act="toggle-accessory" data-v="${esc(i.id)}" aria-label="${esc(i.name)}. ${esc(i.alt)}" aria-pressed="${selected.has(i.id)}">
-    <span class="th" aria-hidden="true">${pic(i)}</span><span><b>${esc(i.name)}</b><small>${selected.has(i.id)?"Selected · tap to remove":"Tap to add"}</small></span></button>`).join(""):'<p class="note">nothing in your closet fits this dress code</p>'}
+    return `<h1>choose your accessories</h1><p class="lede">Choose up to one hat and one pair of eyewear. You can also combine hairpieces.</p>
+    ${options.length?options.map(i=>{
+     const category=headAccessoryCategory(i);
+     const categoryTaken=category!=="hairpiece"&&options.some(option=>
+      selected.has(option.id)&&headAccessoryCategory(option)===category
+     );
+     const blocked=!selected.has(i.id)&&categoryTaken;
+     return `<button class="opt" data-act="toggle-accessory" data-v="${esc(i.id)}" aria-label="${esc(i.name)}. ${esc(i.alt)}" aria-pressed="${selected.has(i.id)}" ${blocked?"disabled":""}>
+      <span class="th" aria-hidden="true">${pic(i)}</span><span><b>${esc(i.name)}</b><small>${selected.has(i.id)?"Selected · tap to remove":blocked?"Only one allowed":"Tap to add"}</small></span></button>`;
+    }).join(""):'<p class="note">nothing in your closet fits this dress code</p>'}
    <div class="actions"><button class="pill" data-act="cancel">Cancel</button><button class="pill solid" data-act="apply-accessories">Apply</button></div>`;
   }
   return `<h1>swap your ${esc(ph)}</h1><p class="lede">Choose one that works for ${esc(S.occ.toLowerCase())}.</p>
@@ -380,8 +418,8 @@ document.addEventListener("click",e=>{
     S.recommendation=null;S.stylistError="";S.view="home";
   }
   else if(a==="swap"){if(v==="head"?pool(v).length>0:pool(v).length>1){S.swap=v;S.swapSelection=v==="head"?fitItems(S.fit,v).map(item=>item.id):null;S.view="swap"}}
-  else if(a==="toggle-accessory"){const selected=new Set(S.swapSelection||[]);if(selected.has(v))selected.delete(v);else selected.add(v);S.swapSelection=[...selected]}
-  else if(a==="apply-accessories"){S.fit.head=pool("head").filter(item=>(S.swapSelection||[]).includes(item.id));S.swap=null;S.swapSelection=null;S.isSaved=false;S.justSaved=null;S.view="outfit"}
+  else if(a==="toggle-accessory"){toggleHeadAccessory(v)}
+  else if(a==="apply-accessories"){const selected=new Set(S.swapSelection||[]);S.fit.head=limitHeadAccessories(pool("head").filter(item=>selected.has(item.id)));S.swap=null;S.swapSelection=null;S.isSaved=false;S.justSaved=null;S.view="outfit"}
   else if(a==="choose"){const item=pool(S.swap).find(i=>i.id===v);if(item){S.fit[S.swap]=item;S.swap=null;S.isSaved=false;S.justSaved=null;S.view="outfit"}}
   else if(a==="cancel"){S.swap=null;S.swapSelection=null;S.view="outfit"}
   else if(a==="again"){makeFit()}
