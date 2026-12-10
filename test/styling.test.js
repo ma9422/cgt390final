@@ -99,17 +99,23 @@ test("stylist endpoint sends only allowed item fields and falls back on a forbid
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
   const port = server.address().port;
   const originalFetch = global.fetch;
-  const originalKey = process.env.OPENAI_API_KEY;
-  let openAiRequest;
-  process.env.OPENAI_API_KEY = "test-key";
-  global.fetch = async (_url, options) => {
-    openAiRequest = JSON.parse(options.body);
+  const originalKey = process.env.GEMINI_API_KEY;
+  const originalModel = process.env.GEMINI_MODEL;
+  let geminiRequest;
+  let geminiUrl;
+  let geminiOptions;
+  process.env.GEMINI_API_KEY = "test-key";
+  delete process.env.GEMINI_MODEL;
+  global.fetch = async (url, options) => {
+    geminiUrl = url;
+    geminiOptions = options;
+    geminiRequest = JSON.parse(options.body);
     const invalid = ruleBasedPicks(stylingRules.allowedItems("Interview"));
     invalid.find(pick => pick.slot === "top").itemId = "black-buttoned-vest";
     return {
       ok: true,
       json: async () => ({
-        choices: [{ message: { content: JSON.stringify({ picks: invalid, explanation: "A stylish interview look." }) } }]
+        candidates: [{ content: { parts: [{ text: JSON.stringify({ picks: invalid, explanation: "A stylish interview look." }) }] } }]
       })
     };
   };
@@ -135,7 +141,15 @@ test("stylist endpoint sends only allowed item fields and falls back on a forbid
     assert.equal(response.body.adjusted, true);
     assert.match(response.body.explanation, /interview dress code/i);
     assert.notEqual(response.body.picks.find(pick => pick.slot === "top").itemId, "black-buttoned-vest");
-    const userMessage = openAiRequest.messages.find(message => message.role === "user").content;
+    assert.equal(geminiUrl, "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent");
+    assert.equal(geminiOptions.headers["x-goog-api-key"], "test-key");
+    assert.equal(geminiRequest.generationConfig.responseMimeType, "application/json");
+    assert.deepEqual(geminiRequest.generationConfig.responseSchema.properties.picks.items.properties.itemId, {
+      type: "STRING",
+      nullable: true
+    });
+    assert.equal(geminiRequest.systemInstruction.parts[0].text, SYSTEM_PROMPT);
+    const userMessage = geminiRequest.contents[0].parts[0].text;
     const serializedItems = userMessage.split("Allowed items by slot: ")[1];
     const sentItems = JSON.parse(serializedItems);
     const fields = ["id", "name", "type", "color", "sleeve", "length", "formality", "warmth"].sort();
@@ -145,8 +159,10 @@ test("stylist endpoint sends only allowed item fields and falls back on a forbid
     }
   } finally {
     global.fetch = originalFetch;
-    if (originalKey === undefined) delete process.env.OPENAI_API_KEY;
-    else process.env.OPENAI_API_KEY = originalKey;
+    if (originalKey === undefined) delete process.env.GEMINI_API_KEY;
+    else process.env.GEMINI_API_KEY = originalKey;
+    if (originalModel === undefined) delete process.env.GEMINI_MODEL;
+    else process.env.GEMINI_MODEL = originalModel;
     await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
   }
 });

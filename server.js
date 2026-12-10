@@ -105,8 +105,8 @@ async function handleStylist(request, response) {
     sendJson(response, 405, { error: "Method not allowed." });
     return;
   }
-  if (!process.env.OPENAI_API_KEY) {
-    sendJson(response, 503, { error: "The stylist needs an OpenAI API key configured on the server." });
+  if (!process.env.GEMINI_API_KEY) {
+    sendJson(response, 503, { error: "The stylist needs a Gemini API key configured on the server." });
     return;
   }
 
@@ -135,57 +135,53 @@ async function handleStylist(request, response) {
     `Allowed items by slot: ${JSON.stringify(modelItems)}`
   ].join("\n");
   const schema = {
-    type: "object",
+    type: "OBJECT",
     properties: {
       picks: {
-        type: "array",
+        type: "ARRAY",
         items: {
-          type: "object",
+          type: "OBJECT",
           properties: {
-            slot: { type: "string", enum: closet.slots.map(slot => slot.key) },
-            itemId: { type: ["string", "null"] }
+            slot: { type: "STRING", enum: closet.slots.map(slot => slot.key) },
+            itemId: { type: "STRING", nullable: true }
           },
-          required: ["slot", "itemId"],
-          additionalProperties: false
+          required: ["slot", "itemId"]
         }
       },
-      explanation: { type: "string" }
+      explanation: { type: "STRING" }
     },
-    required: ["picks", "explanation"],
-    additionalProperties: false
+    required: ["picks", "explanation"]
   };
 
   try {
-    const modelResponse = await fetch("https://api.openai.com/v1/chat/completions", {
+    const model = process.env.GEMINI_MODEL || "gemini-4-hydrogen";
+    const modelResponse = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
       method: "POST",
       headers: {
-        authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
+        "x-goog-api-key": process.env.GEMINI_API_KEY,
         "content-type": "application/json"
       },
       body: JSON.stringify({
-        model: process.env.OPENAI_MODEL || "gpt-4o-mini",
-        messages: [
-          { role: "system", content: SYSTEM_PROMPT },
-          { role: "user", content: modelInput }
-        ],
-        response_format: {
-          type: "json_schema",
-          json_schema: {
-            name: "styling_recommendation",
-            strict: true,
-            schema
-          }
+        systemInstruction: {
+          parts: [{ text: SYSTEM_PROMPT }]
+        },
+        contents: [{ parts: [{ text: modelInput }] }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: schema
         }
       })
     });
     if (!modelResponse.ok) {
-      console.error(`OpenAI stylist request failed with status ${modelResponse.status}.`);
+      console.error(`Gemini stylist request failed with status ${modelResponse.status}.`);
       sendJson(response, 502, { error: "The AI stylist could not generate a look. Check the server configuration and try again." });
       return;
     }
 
     const completion = await modelResponse.json();
-    const content = completion.choices?.[0]?.message?.content;
+    const content = completion.candidates?.[0]?.content?.parts
+      ?.map(part => part.text || "")
+      .join("");
     let result;
     try {
       result = JSON.parse(content);
