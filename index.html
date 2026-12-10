@@ -107,13 +107,14 @@ const OCCASION_DETAILS={
  "Game Day":["🏀","show your spirit in the stands"]
 };
 let D=null;
-let S={view:"home",occ:null,fit:{},swap:null,saved:[],t0:null,justSaved:null,isSaved:false,storageError:"",stylistPrompt:"",recommendation:null,stylistLoading:false,stylistError:""};
+let S={view:"home",closetGender:"female",occ:null,fit:{},swap:null,saved:[],t0:null,justSaved:null,isSaved:false,storageError:"",stylistPrompt:"",recommendation:null,stylistLoading:false,stylistError:""};
 const $=s=>document.querySelector(s);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const occasion=o=>D.occasions.find(item=>item.name===o);
 const allowedItems=ClosetStylingRules.allowedItems;
-const pool=k=>allowedItems(S.occ)[k]||[];
+const pool=k=>allowedItems(S.occ,S.closetGender)[k]||[];
+const closetLabel=gender=>gender==="men"?"men's":"female";
 const details=o=>OCCASION_DETAILS[o]||["👗","choose an outfit for today"];
 const slotLabel=k=>D.slots.find(slot=>slot.key===k)?.label||k;
 const fitItems=(fit,k)=>{
@@ -128,7 +129,7 @@ const weatherPool=(k,matches)=>{
 };
 function makeFit(){
  const previousFit=S.occ===S.fitOcc?S.fit:{};
- const candidates=allowedItems(S.occ);
+ const candidates=allowedItems(S.occ,S.closetGender);
  S.fit={};
  D.slots.forEach(slot=>{
   const all=candidates[slot.key];
@@ -158,7 +159,9 @@ const logo='<div class="logo" aria-hidden="true">closet</div>';
 function home(){
   return `<h1>the <span class="script">closet</span> outfit menu</h1>
   <p class="lede">What are you dressing for? Tap an occasion and get a full look from clothes you already own.</p>
-  <div class="actions"><button class="pill solid" data-act="stylist">Ask the AI stylist</button></div>
+  <p class="desc">Currently using the ${closetLabel(S.closetGender)} closet.</p>
+  <div class="actions"><button class="pill" data-act="toggle-closet">Switch to ${S.closetGender==="female"?"men's":"female"} closet</button>
+    <button class="pill solid" data-act="stylist">Ask the AI stylist</button></div>
   <div class="grid">${D.occasions.map((item,i)=>{
    const [icon,description]=details(item.name);
    return `<button class="hang" data-act="occ" data-v="${esc(item.name)}" aria-label="${esc(item.name)}: ${esc(description)}">
@@ -180,7 +183,7 @@ function stylist(){
     <button class="pill solid" data-act="wear">Wear this look</button>
   </section>`:"";
   return `<h1>your <span class="script">AI</span> stylist</h1>
-    <p class="lede">Tell me where you’re going and the vibe you want. I’ll build a look from pieces in your closet.</p>
+    <p class="lede">Tell me where you’re going and the vibe you want. I’ll build a look from pieces in your ${closetLabel(S.closetGender)} closet.</p>
     <form class="stylist-form" id="stylistForm">
       <label class="sr-only" for="stylistInput">Describe the outfit you want</label>
       <input id="stylistInput" name="prompt" maxlength="160" placeholder="e.g. cozy and cute for class" value="${esc(S.stylistPrompt)}" required>
@@ -247,13 +250,15 @@ const OCCASION_CUES=[
 function recommend(prompt){
  const text=prompt.trim();
  const selectedOccasion=OCCASION_CUES.find(([,pattern])=>pattern.test(text))?.[0]||"Class";
- const candidates=allowedItems(selectedOccasion);
+ const closetGender=S.closetGender;
+ const candidates=allowedItems(selectedOccasion,closetGender);
  S.occ=selectedOccasion;S.stylistPrompt=text;S.stylistError="";S.stylistLoading=true;S.recommendation=null;
  render();
- fetch("/api/stylist",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({occasion:selectedOccasion,prompt:text})})
+ fetch("/api/stylist",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({occasion:selectedOccasion,prompt:text,gender:closetGender})})
   .then(async response=>{
    const result=await response.json();
    if(!response.ok)throw new Error(result.error||"The AI stylist could not generate a look.");
+  if(S.closetGender!==closetGender)return;
    const valid=validModelPicks(result?.picks,candidates);
    const adjusted=Boolean(result?.adjusted)||!valid;
    const fit=valid
@@ -265,7 +270,7 @@ function recommend(prompt){
    const why=typeof result?.explanation==="string"?result.explanation:"I adjusted the picks to use only items that fit the dress code.";
    S.recommendation={occ:selectedOccasion,fit,why,adjusted,prompt:text};
   })
-  .catch(error=>{S.stylistError=error.message||"The AI stylist could not be reached. Try again."})
+  .catch(error=>{if(S.closetGender===closetGender)S.stylistError=error.message||"The AI stylist could not be reached. Try again."})
   .finally(()=>{S.stylistLoading=false;render()});
 }
 function validModelPicks(picks,candidates){
@@ -343,6 +348,11 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("[data-act]");if(!b)return;
   const a=b.dataset.act,v=b.dataset.v;
   if(a==="occ"){S.occ=v;S.t0=Date.now();makeFit();S.view="outfit"}
+  else if(a==="toggle-closet"){
+    S.closetGender=S.closetGender==="female"?"men":"female";
+    S.occ=null;S.fit={};S.fitOcc=null;S.swap=null;S.swapSelection=null;
+    S.recommendation=null;S.stylistError="";S.view="home";
+  }
   else if(a==="swap"){if(v==="head"?pool(v).length>0:pool(v).length>1){S.swap=v;S.swapSelection=v==="head"?fitItems(S.fit,v).map(item=>item.id):null;S.view="swap"}}
   else if(a==="toggle-accessory"){const selected=new Set(S.swapSelection||[]);if(selected.has(v))selected.delete(v);else selected.add(v);S.swapSelection=[...selected]}
   else if(a==="apply-accessories"){S.fit.head=pool("head").filter(item=>(S.swapSelection||[]).includes(item.id));S.swap=null;S.swapSelection=null;S.isSaved=false;S.justSaved=null;S.view="outfit"}

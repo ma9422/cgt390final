@@ -118,7 +118,8 @@
    "alt": "White t-shirt with a cat typing on a laptop and the text hiiiii :3",
    "img": "img/closet/tee.jpg",
    "sleeve": "short",
-   "coverage": "moderate"
+   "coverage": "moderate",
+   "gender": "female"
   },
   {
    "id": "black-lace-up-denim-shorts",
@@ -133,7 +134,8 @@
    "alt": "Black micro denim shorts with lace-up sides and zip pockets",
    "img": "img/closet/shorts.jpg",
    "length": "mini",
-   "coverage": "revealing"
+   "coverage": "revealing",
+   "gender": "female"
   },
   {
    "id": "black-platform-flare-boots",
@@ -149,7 +151,8 @@
    "color": "#333333",
    "alt": "Black chunky platform boots with a flared folded leg",
    "img": "img/closet/boots.jpg",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "black-square-glasses",
@@ -168,7 +171,8 @@
    "color": "#111111",
    "alt": "Black square-frame eyeglasses",
    "img": "img/closet/glasses.jpg",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "black-patent-shoulder-bag",
@@ -186,7 +190,8 @@
    "color": "#222222",
    "alt": "Black patent leather shoulder bag with buckle straps and ring hardware",
    "img": "img/closet/bag.jpg",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "skull-star-raccoon-charm",
@@ -202,7 +207,8 @@
    "color": "#dcdce6",
    "alt": "Silver skull and star bag charm with a striped raccoon-tail keychain",
    "img": "img/closet/charm.jpg",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "black-buttoned-vest",
@@ -220,7 +226,8 @@
    "alt": "Black sleeveless vest with a high neck and brown buttons down the front",
    "img": "img/closet/black-buttoned-vest.png",
    "sleeve": "none",
-   "coverage": "moderate"
+   "coverage": "moderate",
+   "gender": "female"
   },
   {
    "id": "black-plaid-pleated-mini-skirt",
@@ -240,7 +247,8 @@
    "alt": "Black plaid pleated mini skirt with a black ribbon belt",
    "img": "img/closet/black-plaid-pleated-mini-skirt.png",
    "length": "mini",
-   "coverage": "revealing"
+   "coverage": "revealing",
+   "gender": "female"
   },
   {
    "id": "gray-ribbed-socks",
@@ -255,7 +263,8 @@
    "color": "#b5b5b5",
    "alt": "Pair of chunky gray ribbed crew socks",
    "img": "img/closet/gray-ribbed-socks.png",
-   "coverage": "moderate"
+   "coverage": "moderate",
+   "gender": "female"
   },
   {
    "id": "black-rectangular-glasses",
@@ -274,7 +283,8 @@
    "color": "#111111",
    "alt": "Black rectangular eyeglasses",
    "img": "img/closet/black-rectangular-glasses.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "silver-link-watch",
@@ -291,7 +301,8 @@
    "color": "#c8c8d0",
    "alt": "Slim silver watch with a chunky link bracelet",
    "img": "img/closet/silver-link-watch.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "pink-black-strap-sneakers",
@@ -307,7 +318,8 @@
    "color": "#f0b6c8",
    "alt": "Pale pink low sneakers with black double straps and lace trim",
    "img": "img/closet/pink-black-strap-sneakers.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "pink-leather-handbag",
@@ -325,7 +337,8 @@
    "color": "#f2b8cc",
    "alt": "Pale pink leather handbag with two top handles and silver hardware",
    "img": "img/closet/pink-leather-handbag.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "black-wool-beret",
@@ -342,7 +355,8 @@
    "color": "#111111",
    "alt": "Black wool beret with a small logo pin",
    "img": "img/closet/black-wool-beret.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "pink-striped-bow-blouse",
@@ -360,7 +374,8 @@
    "alt": "Pale pink pinstriped short-sleeve blouse with a lace collar and black bow",
    "img": "img/closet/pink-striped-bow-blouse.png",
    "sleeve": "short",
-   "coverage": "moderate"
+   "coverage": "moderate",
+   "gender": "female"
   },
   {
    "id": "pink-quilted-shoulder-bag",
@@ -378,7 +393,8 @@
    "color": "#f2b8cc",
    "alt": "Pink quilted shoulder bag with black rolled handles and a large black logo",
    "img": "img/closet/pink-quilted-shoulder-bag.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "black-lace-bow-mini-skirt",
@@ -394,7 +410,8 @@
    "alt": "Black floral lace mini skirt with cream lace trim and pink bows",
    "img": "img/closet/black-lace-bow-mini-skirt.png",
    "length": "mini",
-   "coverage": "revealing"
+   "coverage": "revealing",
+   "gender": "female"
   },
   {
    "id": "pale-pink-fold-over-boots",
@@ -411,7 +428,8 @@
    "color": "#ecd6df",
    "alt": "Pale pink wedge ankle boots with a folded cuff and silver padlock charm",
    "img": "img/closet/pale-pink-fold-over-boots.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "black-lace-thigh-high-socks",
@@ -426,7 +444,8 @@
    "color": "#111111",
    "alt": "Black knit thigh-high socks with lace tops and ribbon ties",
    "img": "img/closet/black-lace-thigh-high-socks.png",
-   "coverage": "revealing"
+   "coverage": "revealing",
+   "gender": "female"
   },
   {
    "id": "cream-embroidered-cami",
@@ -443,7 +462,8 @@
    "alt": "Cream satin camisole with silver floral embroidery and thin straps",
    "img": "img/closet/cream-embroidered-cami.png",
    "sleeve": "none",
-   "coverage": "revealing"
+   "coverage": "revealing",
+   "gender": "female"
   },
   {
    "id": "dark-oval-sunglasses",
@@ -459,7 +479,8 @@
    "color": "#2a1c1c",
    "alt": "Oversized round black sunglasses with dark lenses",
    "img": "img/closet/dark-oval-sunglasses.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "brown-floral-claw-clip",
@@ -476,7 +497,8 @@
    "color": "#4a3028",
    "alt": "Brown glossy hair claw clip with a cream flower and gold initial",
    "img": "img/closet/brown-floral-claw-clip.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "gold-knot-earrings",
@@ -494,7 +516,8 @@
    "color": "#d9b45a",
    "alt": "Pair of gold knot stud earrings",
    "img": "img/closet/gold-knot-earrings.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "brown-eyelet-mini-skirt",
@@ -513,7 +536,8 @@
    "alt": "Dark brown wool mini skirt with scalloped eyelet embroidery at the hem",
    "img": "img/closet/brown-eyelet-mini-skirt.png",
    "length": "mini",
-   "coverage": "revealing"
+   "coverage": "revealing",
+   "gender": "female"
   },
   {
    "id": "burgundy-ballet-flats",
@@ -530,7 +554,8 @@
    "color": "#6b1e2e",
    "alt": "Burgundy leather ballet flats with small bows",
    "img": "img/closet/burgundy-ballet-flats.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "gray-angel-graphic-tee",
@@ -548,7 +573,8 @@
    "alt": "Gray fitted t-shirt printed with three vintage angels holding stars",
    "img": "img/closet/gray-angel-graphic-tee.png",
    "sleeve": "short",
-   "coverage": "moderate"
+   "coverage": "moderate",
+   "gender": "female"
   },
   {
    "id": "brown-tweed-lace-mini-skirt",
@@ -567,7 +593,8 @@
    "alt": "Brown herringbone tweed mini skirt with white lace trim and a heart buckle belt",
    "img": "img/closet/brown-tweed-lace-mini-skirt.png",
    "length": "mini",
-   "coverage": "revealing"
+   "coverage": "revealing",
+   "gender": "female"
   },
   {
    "id": "denim-baguette-bag",
@@ -584,7 +611,8 @@
    "color": "#7e94b0",
    "alt": "Blue denim baguette shoulder bag with a leather strap and snakeskin clasp",
    "img": "img/closet/denim-baguette-bag.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "silver-cuff-ring",
@@ -600,7 +628,8 @@
    "color": "#c8c8d0",
    "alt": "Wide polished silver cuff ring",
    "img": "img/closet/silver-cuff-ring.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "black-denim-flower-slides",
@@ -616,7 +645,8 @@
    "color": "#1f2a38",
    "alt": "Black denim kitten-heel slides with a camellia flower on each strap",
    "img": "img/closet/black-denim-flower-slides.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "silver-star-drop-earrings",
@@ -632,7 +662,8 @@
    "color": "#c8c8d0",
    "alt": "Pair of silver drop earrings with stars and gray stones",
    "img": "img/closet/silver-star-drop-earrings.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "silver-flower-ring",
@@ -650,7 +681,8 @@
    "color": "#c8c8d0",
    "alt": "Small silver outline flower ring",
    "img": "img/closet/silver-flower-ring.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "clear-rectangular-glasses",
@@ -669,7 +701,8 @@
    "color": "#dddddd",
    "alt": "Thin rectangular glasses with clear frames",
    "img": "img/closet/clear-rectangular-glasses.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "purdue-camo-hoodie",
@@ -685,7 +718,8 @@
    "alt": "Camouflage hoodie with PURDUE in black arched letters and a black star on the hood",
    "img": "img/closet/purdue-camo-hoodie.png",
    "sleeve": "long",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "purdue-camo-sweatpants",
@@ -701,7 +735,8 @@
    "alt": "Camouflage sweatpants with a black and gold Purdue P patch on the thigh",
    "img": "img/closet/purdue-camo-sweatpants.png",
    "length": "full",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "purdue-white-sweatpants",
@@ -717,7 +752,8 @@
    "alt": "White drawstring sweatpants with a gold and black Purdue P patch on the thigh",
    "img": "img/closet/purdue-white-sweatpants.png",
    "length": "full",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "cream-87-zip-hoodie",
@@ -733,7 +769,8 @@
    "alt": "Cream zip-up hoodie with a navy 87 patch and arched letters across the chest",
    "img": "img/closet/cream-87-zip-hoodie.png",
    "sleeve": "long",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "black-toggle-zip-hoodie",
@@ -750,7 +787,8 @@
    "alt": "Washed black waffle-knit zip hoodie with beige knotted toggle closures",
    "img": "img/closet/black-toggle-zip-hoodie.png",
    "sleeve": "long",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "dark-wide-leg-jeans",
@@ -768,7 +806,8 @@
    "alt": "Dark raw denim wide-leg jeans with a cuffed hem",
    "img": "img/closet/dark-wide-leg-jeans.png",
    "length": "full",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "gray-sweatpants-plaid-boxers",
@@ -784,7 +823,8 @@
    "alt": "Gray wide-leg sweatpants with a plaid boxer waistband peeking out the top",
    "img": "img/closet/gray-sweatpants-plaid-boxers.png",
    "length": "full",
-   "coverage": "revealing"
+   "coverage": "revealing",
+   "gender": "female"
   },
   {
    "id": "white-navy-high-top-sneakers",
@@ -800,7 +840,8 @@
    "color": "#f2f0ea",
    "alt": "Pair of white leather high-top sneakers with navy swooshes and navy ankle lining",
    "img": "img/closet/white-navy-high-top-sneakers.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "black-shearling-boots",
@@ -816,7 +857,8 @@
    "color": "#1c1c1c",
    "alt": "Black suede short boots with shearling lining and silver cross plates",
    "img": "img/closet/black-shearling-boots.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "black-chunky-rectangular-glasses",
@@ -835,7 +877,8 @@
    "color": "#111111",
    "alt": "Thick black rectangular eyeglasses with silver studs on the temples",
    "img": "img/closet/black-chunky-rectangular-glasses.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "black-knit-beanie",
@@ -851,7 +894,8 @@
    "color": "#1c1c1c",
    "alt": "Black knit beanie with a large gray oval logo",
    "img": "img/closet/black-knit-beanie.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "union-jack-backpack",
@@ -866,7 +910,8 @@
    "color": "#1d2a4a",
    "alt": "Navy backpack printed with a faded red, white and blue Union Jack flag",
    "img": "img/closet/union-jack-backpack.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "olive-leather-shoulder-bag",
@@ -883,7 +928,8 @@
    "color": "#3a3f36",
    "alt": "Dark olive leather shoulder bag with a metal-framed strap and zipper pulls",
    "img": "img/closet/olive-leather-shoulder-bag.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
   },
   {
    "id": "silver-bangle-stack",
@@ -901,7 +947,1004 @@
    "color": "#c8c8d0",
    "alt": "Stack of silver bangles, some with white beads and clear stones",
    "img": "img/closet/silver-bangle-stack.png",
-   "coverage": "full"
+   "coverage": "full",
+   "gender": "female"
+  },
+  {
+   "id": "black-sweater-vest-white-shirt",
+   "name": "Black sweater vest over white shirt",
+   "type": "top",
+   "occasions": [
+    "Class",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 3,
+   "warmth": 2,
+   "sleeve": "long",
+   "coverage": "full",
+   "color": "#1a1a1a",
+   "alt": "Black V-neck sweater vest layered over a white collared shirt with rolled sleeves",
+   "img": "img/closet/black-sweater-vest-white-shirt.png",
+   "gender": "men"
+  },
+  {
+   "id": "blue-light-glasses",
+   "name": "Thin-frame glasses",
+   "type": "head",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Interview",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#222222",
+   "alt": "Thin black-framed eyeglasses with clear lenses",
+   "img": "img/closet/blue-light-glasses.png",
+   "gender": "men"
+  },
+  {
+   "id": "silver-square-watch",
+   "name": "Silver square watch",
+   "type": "extra",
+   "occasions": [
+    "Class",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 3,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#c8c8d0",
+   "alt": "Silver bracelet watch with a square black dial",
+   "img": "img/closet/silver-square-watch.png",
+   "gender": "men"
+  },
+  {
+   "id": "black-wide-leg-trousers",
+   "name": "Black wide-leg trousers",
+   "type": "bottom",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 3,
+   "warmth": 2,
+   "length": "full",
+   "coverage": "full",
+   "color": "#1a1a1a",
+   "alt": "Black high-waisted wide-leg trousers",
+   "img": "img/closet/black-wide-leg-trousers.png",
+   "gender": "men"
+  },
+  {
+   "id": "black-chunky-derby-shoes",
+   "name": "Black chunky derby shoes",
+   "type": "shoes",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 2,
+   "warmth": 2,
+   "coverage": "full",
+   "color": "#111111",
+   "alt": "Black leather lace-up derby shoes with thick treaded soles",
+   "img": "img/closet/black-chunky-derby-shoes.png",
+   "gender": "men"
+  },
+  {
+   "id": "black-leather-belt",
+   "name": "Black leather belt",
+   "type": "extra",
+   "occasions": [
+    "Class",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 3,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#111111",
+   "alt": "Black leather belt with a silver buckle",
+   "img": "img/closet/black-leather-belt.png",
+   "gender": "men"
+  },
+  {
+   "id": "crystal-bezel-black-watch",
+   "name": "Black strap crystal watch",
+   "type": "extra",
+   "occasions": [
+    "Night Out",
+    "Dinner",
+    "Date"
+   ],
+   "formality": 3,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#cfcfd6",
+   "alt": "Black leather strap watch with a crystal-set bezel and chronograph dial",
+   "img": "img/closet/crystal-bezel-black-watch.png",
+   "gender": "men"
+  },
+  {
+   "id": "silver-clover-bracelet",
+   "name": "Silver clover bracelet",
+   "type": "extra",
+   "occasions": [
+    "Night Out",
+    "Dinner",
+    "Date"
+   ],
+   "formality": 3,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#dcdce6",
+   "alt": "Silver chain bracelet with white clover-shaped charms",
+   "img": "img/closet/silver-clover-bracelet.png",
+   "gender": "men"
+  },
+  {
+   "id": "cream-ribbed-collared-sweater",
+   "name": "Cream ribbed collared sweater",
+   "type": "top",
+   "occasions": [
+    "Class",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 3,
+   "warmth": 3,
+   "sleeve": "long",
+   "coverage": "full",
+   "color": "#efe6d2",
+   "alt": "Cream ribbed knit sweater with a collar, worn over a white shirt and black tie",
+   "img": "img/closet/cream-ribbed-collared-sweater.png",
+   "gender": "men"
+  },
+  {
+   "id": "cream-pleated-wide-trousers",
+   "name": "Cream pleated wide-leg trousers",
+   "type": "bottom",
+   "occasions": [
+    "Class",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 3,
+   "warmth": 2,
+   "length": "full",
+   "coverage": "full",
+   "color": "#ece3d0",
+   "alt": "Cream pleated wide-leg trousers",
+   "img": "img/closet/cream-pleated-wide-trousers.png",
+   "gender": "men"
+  },
+  {
+   "id": "silver-rimless-sunglasses",
+   "name": "Silver rimless sunglasses",
+   "type": "head",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Date",
+    "Game Day"
+   ],
+   "formality": 1,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#cfcfd6",
+   "alt": "Rimless wraparound sunglasses with silver arms and light gray lenses",
+   "img": "img/closet/silver-rimless-sunglasses.png",
+   "gender": "men"
+  },
+  {
+   "id": "white-ribbed-socks",
+   "name": "White ribbed socks",
+   "type": "extra",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Game Day"
+   ],
+   "formality": 1,
+   "warmth": 2,
+   "coverage": "full",
+   "color": "#f5f5f5",
+   "alt": "Pair of white ribbed crew socks",
+   "img": "img/closet/white-ribbed-socks.png",
+   "gender": "men"
+  },
+  {
+   "id": "black-chunky-loafers",
+   "name": "Black chunky loafers",
+   "type": "shoes",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 3,
+   "warmth": 2,
+   "coverage": "full",
+   "color": "#111111",
+   "alt": "Black leather platform loafers with a triangle logo plaque",
+   "img": "img/closet/black-chunky-loafers.png",
+   "gender": "men"
+  },
+  {
+   "id": "white-croc-embossed-handbag",
+   "name": "White croc-embossed handbag",
+   "type": "bag",
+   "occasions": [
+    "Night Out",
+    "Dinner",
+    "Date"
+   ],
+   "formality": 3,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#e6e0d6",
+   "alt": "Structured white and gray croc-embossed handbag with silver hardware and top handles",
+   "img": "img/closet/white-croc-embossed-handbag.png",
+   "gender": "men"
+  },
+  {
+   "id": "black-rugby-polo",
+   "name": "Black rugby polo",
+   "type": "top",
+   "occasions": [
+    "Class",
+    "Dinner",
+    "Date",
+    "Interview",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 2,
+   "sleeve": "long",
+   "coverage": "full",
+   "color": "#1c1c1c",
+   "alt": "Black long-sleeve polo sweatshirt with a white collar and two buttons",
+   "img": "img/closet/black-rugby-polo.png",
+   "gender": "men"
+  },
+  {
+   "id": "black-patterned-tote-bag",
+   "name": "Black patterned tote bag",
+   "type": "bag",
+   "occasions": [
+    "Class",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 3,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#3a2e2e",
+   "alt": "Black tote bag with a brown and black chevron pattern and two long handles",
+   "img": "img/closet/black-patterned-tote-bag.png",
+   "gender": "men"
+  },
+  {
+   "id": "black-pleated-wide-trousers",
+   "name": "Black pleated wide-leg trousers",
+   "type": "bottom",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 3,
+   "warmth": 2,
+   "length": "full",
+   "coverage": "full",
+   "color": "#1c1c1c",
+   "alt": "Black wide-leg pleated trousers with a fold-over waistband",
+   "img": "img/closet/black-pleated-wide-trousers.png",
+   "gender": "men"
+  },
+  {
+   "id": "black-penny-loafers",
+   "name": "Black penny loafers",
+   "type": "shoes",
+   "occasions": [
+    "Class",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 3,
+   "warmth": 2,
+   "coverage": "full",
+   "color": "#111111",
+   "alt": "Black leather penny loafers with a gold-tone logo",
+   "img": "img/closet/black-penny-loafers.png",
+   "gender": "men"
+  },
+  {
+   "id": "black-thick-square-glasses",
+   "name": "Black thick square glasses",
+   "type": "head",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Interview",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#111111",
+   "alt": "Thick black square-frame glasses",
+   "img": "img/closet/black-thick-square-glasses.png",
+   "gender": "men"
+  },
+  {
+   "id": "silver-diver-watch",
+   "name": "Silver diver watch",
+   "type": "extra",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#c8c8d0",
+   "alt": "Silver steel watch with a black dial and rotating bezel",
+   "img": "img/closet/silver-diver-watch.png",
+   "gender": "men"
+  },
+  {
+   "id": "navy-rugby-polo-striped-collar",
+   "name": "Navy rugby polo with striped collar",
+   "type": "top",
+   "occasions": [
+    "Class",
+    "Dinner",
+    "Date",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 3,
+   "sleeve": "long",
+   "coverage": "full",
+   "color": "#1c2540",
+   "alt": "Navy long-sleeve rugby polo with a striped shirt collar",
+   "img": "img/closet/navy-rugby-polo-striped-collar.png",
+   "gender": "men"
+  },
+  {
+   "id": "browline-glasses",
+   "name": "Browline glasses",
+   "type": "head",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Interview",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#1c2540",
+   "alt": "Browline glasses with dark top frames and thin wire lower rims",
+   "img": "img/closet/browline-glasses.png",
+   "gender": "men"
+  },
+  {
+   "id": "navy-strap-tank-watch",
+   "name": "Navy strap rectangular watch",
+   "type": "extra",
+   "occasions": [
+    "Class",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 3,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#1f2f66",
+   "alt": "Rectangular silver watch with a white dial and navy leather strap",
+   "img": "img/closet/navy-strap-tank-watch.png",
+   "gender": "men"
+  },
+  {
+   "id": "navy-suede-gum-sole-sneakers",
+   "name": "Navy suede sneakers",
+   "type": "shoes",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Date",
+    "Game Day"
+   ],
+   "formality": 1,
+   "warmth": 2,
+   "coverage": "full",
+   "color": "#3a4660",
+   "alt": "Pair of navy suede and leather low sneakers with cream laces and gum soles",
+   "img": "img/closet/navy-suede-gum-sole-sneakers.png",
+   "gender": "men"
+  },
+  {
+   "id": "navy-knit-scarf",
+   "name": "Navy knit scarf",
+   "type": "extra",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 3,
+   "coverage": "full",
+   "color": "#1c2540",
+   "alt": "Navy knit scarf with a small red logo",
+   "img": "img/closet/navy-knit-scarf.png",
+   "gender": "men"
+  },
+  {
+   "id": "black-thick-frame-glasses",
+   "name": "Black thick-frame glasses",
+   "type": "head",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Interview",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#111111",
+   "alt": "Thick black rectangular glasses with silver hinge details",
+   "img": "img/closet/black-thick-frame-glasses.png",
+   "gender": "men"
+  },
+  {
+   "id": "gold-melted-dial-watch",
+   "name": "Gold melted-dial watch",
+   "type": "extra",
+   "occasions": [
+    "Night Out",
+    "Dinner",
+    "Date"
+   ],
+   "formality": 3,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#d9b45a",
+   "alt": "Gold watch with a curved melted-looking case and cream Roman numeral dial",
+   "img": "img/closet/gold-melted-dial-watch.png",
+   "gender": "men"
+  },
+  {
+   "id": "blue-striped-button-up",
+   "name": "Blue striped button-up shirt",
+   "type": "top",
+   "occasions": [
+    "Class",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 3,
+   "warmth": 1,
+   "sleeve": "long",
+   "coverage": "full",
+   "color": "#cfdcee",
+   "alt": "Light blue and white striped long-sleeve button-up shirt",
+   "img": "img/closet/blue-striped-button-up.png",
+   "gender": "men"
+  },
+  {
+   "id": "silver-cross-ring",
+   "name": "Silver cross ring",
+   "type": "extra",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Date",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#c8c8d0",
+   "alt": "Silver ring with an ornate cross design",
+   "img": "img/closet/silver-cross-ring.png",
+   "gender": "men"
+  },
+  {
+   "id": "navy-button-cardigan",
+   "name": "Navy button cardigan",
+   "type": "top",
+   "occasions": [
+    "Class",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 3,
+   "warmth": 3,
+   "sleeve": "long",
+   "coverage": "full",
+   "color": "#1c2540",
+   "alt": "Navy knit button-front cardigan with a small logo",
+   "img": "img/closet/navy-button-cardigan.png",
+   "gender": "men"
+  },
+  {
+   "id": "faded-flared-jeans",
+   "name": "Faded flared jeans",
+   "type": "bottom",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Game Day"
+   ],
+   "formality": 1,
+   "warmth": 2,
+   "length": "full",
+   "coverage": "full",
+   "color": "#3e5a85",
+   "alt": "Faded blue distressed flared jeans",
+   "img": "img/closet/faded-flared-jeans.png",
+   "gender": "men"
+  },
+  {
+   "id": "black-chunky-penny-loafers",
+   "name": "Black chunky penny loafers",
+   "type": "shoes",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 3,
+   "warmth": 2,
+   "coverage": "full",
+   "color": "#111111",
+   "alt": "Black glossy leather penny loafers with thick soles",
+   "img": "img/closet/black-chunky-penny-loafers.png",
+   "gender": "men"
+  },
+  {
+   "id": "brown-striped-polo-sweater",
+   "name": "Brown striped polo sweater",
+   "type": "top",
+   "occasions": [
+    "Class",
+    "Dinner",
+    "Date",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 3,
+   "sleeve": "long",
+   "coverage": "full",
+   "color": "#8a6a4f",
+   "alt": "Brown knit polo sweater with vertical black and tan stripes",
+   "img": "img/closet/brown-striped-polo-sweater.png",
+   "gender": "men"
+  },
+  {
+   "id": "green-dial-steel-watch",
+   "name": "Green dial steel watch",
+   "type": "extra",
+   "occasions": [
+    "Class",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 3,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#c8c8d0",
+   "alt": "Stainless steel watch with a green dial and link bracelet",
+   "img": "img/closet/green-dial-steel-watch.png",
+   "gender": "men"
+  },
+  {
+   "id": "navy-pleated-trousers",
+   "name": "Navy pleated trousers",
+   "type": "bottom",
+   "occasions": [
+    "Class",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 3,
+   "warmth": 2,
+   "length": "full",
+   "coverage": "full",
+   "color": "#1c2030",
+   "alt": "Dark navy pleated straight-leg trousers",
+   "img": "img/closet/navy-pleated-trousers.png",
+   "gender": "men"
+  },
+  {
+   "id": "brown-suede-stripe-sneakers",
+   "name": "Brown suede sneakers with cream stripes",
+   "type": "shoes",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Date",
+    "Game Day"
+   ],
+   "formality": 1,
+   "warmth": 2,
+   "coverage": "full",
+   "color": "#5a3a2a",
+   "alt": "Brown suede low sneaker with cream side stripes",
+   "img": "img/closet/brown-suede-stripe-sneakers.png",
+   "gender": "men"
+  },
+  {
+   "id": "brown-velvet-baseball-cap",
+   "name": "Brown velvet baseball cap",
+   "type": "head",
+   "occasions": [
+    "Class",
+    "Game Day"
+   ],
+   "formality": 1,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#6b4a2f",
+   "alt": "Brown velvet baseball cap with a white NY logo and tan suede brim",
+   "img": "img/closet/brown-velvet-baseball-cap.png",
+   "gender": "men"
+  },
+  {
+   "id": "brown-leather-jacket",
+   "name": "Brown leather jacket",
+   "type": "top",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Date",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 3,
+   "sleeve": "long",
+   "coverage": "full",
+   "color": "#5a3020",
+   "alt": "Brown leather collared jacket with a front zipper, worn over a white tee",
+   "img": "img/closet/brown-leather-jacket.png",
+   "gender": "men"
+  },
+  {
+   "id": "tortoise-round-glasses",
+   "name": "Tortoise round glasses",
+   "type": "head",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Interview",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#4a3020",
+   "alt": "Round glasses with dark tortoiseshell frames",
+   "img": "img/closet/tortoise-round-glasses.png",
+   "gender": "men"
+  },
+  {
+   "id": "silver-band-rings",
+   "name": "Silver band rings",
+   "type": "extra",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#c8c8d0",
+   "alt": "Two plain silver band rings",
+   "img": "img/closet/silver-band-rings.png",
+   "gender": "men"
+  },
+  {
+   "id": "brown-plaid-scarf",
+   "name": "Brown plaid scarf",
+   "type": "extra",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 3,
+   "coverage": "full",
+   "color": "#6a4a38",
+   "alt": "Brown and tan plaid wool scarf with fringe",
+   "img": "img/closet/brown-plaid-scarf.png",
+   "gender": "men"
+  },
+  {
+   "id": "brown-strap-square-watch",
+   "name": "Brown strap square watch",
+   "type": "extra",
+   "occasions": [
+    "Class",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 3,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#6a3a3a",
+   "alt": "Square silver watch with a cream Roman numeral dial and brown leather strap",
+   "img": "img/closet/brown-strap-square-watch.png",
+   "gender": "men"
+  },
+  {
+   "id": "faded-brown-baggy-jeans",
+   "name": "Faded brown baggy jeans",
+   "type": "bottom",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Game Day"
+   ],
+   "formality": 1,
+   "warmth": 2,
+   "length": "full",
+   "coverage": "full",
+   "color": "#7a5a48",
+   "alt": "Faded brown baggy wide-leg jeans",
+   "img": "img/closet/faded-brown-baggy-jeans.png",
+   "gender": "men"
+  },
+  {
+   "id": "brown-leather-duffel-bag",
+   "name": "Brown leather duffel bag",
+   "type": "bag",
+   "occasions": [
+    "Class",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#4a2c20",
+   "alt": "Brown leather duffel bag with a top handle and shoulder strap",
+   "img": "img/closet/brown-leather-duffel-bag.png",
+   "gender": "men"
+  },
+  {
+   "id": "brown-suede-cream-lace-sneakers",
+   "name": "Brown suede sneakers with cream laces",
+   "type": "shoes",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Date",
+    "Game Day"
+   ],
+   "formality": 1,
+   "warmth": 2,
+   "coverage": "full",
+   "color": "#5a3a2a",
+   "alt": "Pair of brown suede sneakers with cream laces and gum soles",
+   "img": "img/closet/brown-suede-cream-lace-sneakers.png",
+   "gender": "men"
+  },
+  {
+   "id": "black-military-jacket-with-scarf",
+   "name": "Black military jacket with scarf",
+   "type": "top",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Date",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 3,
+   "sleeve": "long",
+   "coverage": "full",
+   "color": "#1c1c1c",
+   "alt": "Black military-style jacket with button details and a brown plaid scarf draped over it",
+   "img": "img/closet/black-military-jacket-with-scarf.png",
+   "gender": "men"
+  },
+  {
+   "id": "black-barrel-leg-jeans",
+   "name": "Black barrel-leg jeans",
+   "type": "bottom",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Date",
+    "Game Day"
+   ],
+   "formality": 1,
+   "warmth": 2,
+   "length": "full",
+   "coverage": "full",
+   "color": "#1a1a1a",
+   "alt": "Black wide barrel-leg jeans with white contrast stitching",
+   "img": "img/closet/black-barrel-leg-jeans.png",
+   "gender": "men"
+  },
+  {
+   "id": "black-leather-newsboy-cap",
+   "name": "Black leather newsboy cap",
+   "type": "head",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Date",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 2,
+   "coverage": "full",
+   "color": "#111111",
+   "alt": "Black leather newsboy cap with a silver button",
+   "img": "img/closet/black-leather-newsboy-cap.png",
+   "gender": "men"
+  },
+  {
+   "id": "silver-melted-ornate-watch",
+   "name": "Silver ornate melted-dial watch",
+   "type": "extra",
+   "occasions": [
+    "Night Out",
+    "Date"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#aaaaaa",
+   "alt": "Silver watch with an ornate engraved band and a curved melted-looking case",
+   "img": "img/closet/silver-melted-ornate-watch.png",
+   "gender": "men"
+  },
+  {
+   "id": "black-studded-cross-belt",
+   "name": "Black studded belt with cross buckle",
+   "type": "extra",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Date",
+    "Game Day"
+   ],
+   "formality": 1,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#111111",
+   "alt": "Black studded leather belt with a large silver cross buckle",
+   "img": "img/closet/black-studded-cross-belt.png",
+   "gender": "men"
+  },
+  {
+   "id": "black-leather-gloves",
+   "name": "Black leather gloves",
+   "type": "extra",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 3,
+   "coverage": "full",
+   "color": "#111111",
+   "alt": "Pair of black leather gloves with wrist straps",
+   "img": "img/closet/black-leather-gloves.png",
+   "gender": "men"
+  },
+  {
+   "id": "silver-ring-set",
+   "name": "Silver ring set",
+   "type": "extra",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Date",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#c8c8d0",
+   "alt": "Set of three small silver rings",
+   "img": "img/closet/silver-ring-set.png",
+   "gender": "men"
+  },
+  {
+   "id": "black-leather-messenger-bag",
+   "name": "Black leather messenger bag",
+   "type": "bag",
+   "occasions": [
+    "Class",
+    "Interview",
+    "Game Day"
+   ],
+   "formality": 2,
+   "warmth": 1,
+   "coverage": "full",
+   "color": "#1c1c1c",
+   "alt": "Black leather messenger bag with two buckles and a brown crossbody strap",
+   "img": "img/closet/black-leather-messenger-bag.png",
+   "gender": "men"
+  },
+  {
+   "id": "black-leather-derby-shoes",
+   "name": "Black leather derby shoes",
+   "type": "shoes",
+   "occasions": [
+    "Class",
+    "Night Out",
+    "Dinner",
+    "Date",
+    "Interview"
+   ],
+   "formality": 3,
+   "warmth": 2,
+   "coverage": "full",
+   "color": "#111111",
+   "alt": "Pair of black polished leather derby shoes",
+   "img": "img/closet/black-leather-derby-shoes.png",
+   "gender": "men"
   }
  ]
 }

@@ -24,7 +24,10 @@ test("Interview outfit and AI screens render at a 390px viewport without runtime
     }
   };
   stylingRules.setCloset(closet);
+  const deterministicMath = Object.create(Math);
+  deterministicMath.random = () => 0;
   const context = {
+    Math: deterministicMath,
     ClosetStylingRules: stylingRules,
     document,
     window: { innerWidth: 390, scrollTo() {} },
@@ -33,8 +36,8 @@ test("Interview outfit and AI screens render at a 390px viewport without runtime
     fetch: async (url, options) => {
       if (url === "closet.json") return { ok: true, json: async () => closet };
       assert.equal(url, "/api/stylist");
-      const { occasion, prompt } = JSON.parse(options.body);
-      const pools = stylingRules.allowedItems(occasion);
+      const { occasion, prompt, gender } = JSON.parse(options.body);
+      const pools = stylingRules.allowedItems(occasion, gender);
       const picks = closet.slots.map(slot => ({ slot: slot.key, itemId: pools[slot.key][0]?.id ?? null }));
       if (/something stylish/i.test(prompt)) {
         picks.find(pick => pick.slot === "top").itemId = "black-buttoned-vest";
@@ -52,11 +55,22 @@ test("Interview outfit and AI screens render at a 390px viewport without runtime
   };
   vm.createContext(context);
   vm.runInContext(script, context, { filename: "index.html" });
+  vm.runInContext("WEATHER.temp=70", context);
   await new Promise(resolve => setImmediate(resolve));
 
   const click = (act, value) => handlers.click({
     target: { closest: () => ({ dataset: { act, v: value } }) }
   });
+  assert.ok(nodes.get("#app").innerHTML.includes("Currently using the female closet."));
+  click("toggle-closet");
+  assert.ok(nodes.get("#app").innerHTML.includes("Currently using the men's closet."));
+  click("occ", "Class");
+  const menFit = vm.runInContext("Object.values(S.fit).flatMap(value=>Array.isArray(value)?value:value?[value]:[])", context);
+  assert.ok(menFit.length > 0);
+  assert.ok(menFit.every(item => item.gender === "men"));
+  click("home");
+  click("toggle-closet");
+  assert.ok(nodes.get("#app").innerHTML.includes("Currently using the female closet."));
   click("occ", "Interview");
   const outfitHtml = nodes.get("#app").innerHTML;
   assert.ok(outfitHtml.includes("Pink striped blouse with bow"));

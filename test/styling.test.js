@@ -16,12 +16,23 @@ stylingRules.setCloset(closet);
 
 test("item sleeve, length, and coverage annotations use supported values", () => {
   for (const item of closet.items) {
+    assert.ok(["female", "men"].includes(item.gender), item.id);
     assert.ok(["full", "moderate", "revealing"].includes(item.coverage), item.id);
     if (item.type === "top") assert.ok(["none", "short", "long"].includes(item.sleeve), item.id);
     else assert.equal("sleeve" in item, false, item.id);
     if (item.type === "bottom") assert.ok(["mini", "knee", "full"].includes(item.length), item.id);
     else assert.equal("length" in item, false, item.id);
   }
+});
+
+test("gender selection restricts outfit candidates to its closet", () => {
+  const femaleItems = Object.values(stylingRules.allowedItems("Class", "female")).flat();
+  const menItems = Object.values(stylingRules.allowedItems("Class", "men")).flat();
+  assert.ok(femaleItems.length > 0);
+  assert.ok(menItems.length > 0);
+  assert.ok(femaleItems.every(item => item.gender === "female"));
+  assert.ok(menItems.every(item => item.gender === "men"));
+  assert.throws(() => stylingRules.allowedItems("Class", "other"), /Unknown closet gender/);
 });
 
 test("Interview candidates cannot violate its dress code", () => {
@@ -54,9 +65,10 @@ test("Dinner excludes revealing items and Date keeps its lighter minimum formali
 test("Class and Game Day keep their previous tag and formality candidate pools", () => {
   for (const occasion of ["Class", "Game Day"]) {
     const selected = closet.occasions.find(item => item.name === occasion);
-    const pools = stylingRules.allowedItems(occasion);
+    const pools = stylingRules.allowedItems(occasion, "female");
     for (const slot of closet.slots) {
       const expected = closet.items.filter(item =>
+        item.gender === "female" &&
         item.type === slot.key &&
         item.occasions.includes(occasion) &&
         item.formality >= selected.formality[0] &&
@@ -78,7 +90,7 @@ test("model input projection contains allowed item fields only", () => {
 });
 
 test("model IDs are accepted only from their allowed slot and empty slots stay empty", () => {
-  const pools = stylingRules.allowedItems("Interview");
+  const pools = { ...stylingRules.allowedItems("Interview"), bottom: [] };
   const valid = ruleBasedPicks(pools);
   const response = { picks: valid, explanation: "I followed the dress code." };
   assert.equal(validatePicks(response, pools), true);
@@ -110,7 +122,7 @@ test("stylist endpoint sends only allowed item fields and falls back on a forbid
     geminiUrl = url;
     geminiOptions = options;
     geminiRequest = JSON.parse(options.body);
-    const invalid = ruleBasedPicks(stylingRules.allowedItems("Interview"));
+    const invalid = ruleBasedPicks(stylingRules.allowedItems("Interview", "men"));
     invalid.find(pick => pick.slot === "top").itemId = "black-buttoned-vest";
     return {
       ok: true,
@@ -134,7 +146,7 @@ test("stylist endpoint sends only allowed item fields and falls back on a forbid
         result.on("end", () => resolve({ status: result.statusCode, body: JSON.parse(Buffer.concat(chunks).toString("utf8")) }));
       });
       request.on("error", reject);
-      request.end(JSON.stringify({ occasion: "Interview", prompt: "wear something revealing" }));
+      request.end(JSON.stringify({ occasion: "Interview", prompt: "wear something revealing", gender: "men" }));
     });
 
     assert.equal(response.status, 200);
@@ -153,9 +165,11 @@ test("stylist endpoint sends only allowed item fields and falls back on a forbid
     const serializedItems = userMessage.split("Allowed items by slot: ")[1];
     const sentItems = JSON.parse(serializedItems);
     const fields = ["id", "name", "type", "color", "sleeve", "length", "formality", "warmth"].sort();
+    const menIds = new Set(closet.items.filter(item => item.gender === "men").map(item => item.id));
     for (const item of Object.values(sentItems).flat()) {
       assert.deepEqual(Object.keys(item).sort(), fields);
       assert.ok(!("img" in item) && !("alt" in item));
+      assert.ok(menIds.has(item.id));
     }
   } finally {
     global.fetch = originalFetch;

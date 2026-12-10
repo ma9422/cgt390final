@@ -9,8 +9,9 @@
     closet = data;
   }
 
-  function allowedItems(occasionName) {
+  function allowedItems(occasionName, gender = "female") {
     if (!closet) throw new Error("Closet data has not been loaded.");
+    if (!["female", "men"].includes(gender)) throw new Error(`Unknown closet gender: ${gender}`);
     const selected = closet.occasions.find(item => item.name === occasionName);
     if (!selected) throw new Error(`Unknown occasion: ${occasionName}`);
     const dressCode = selected.dressCode || {};
@@ -19,7 +20,7 @@
       const slotCode = dressCode[slot.key] || {};
       const minFormality = Math.max(selected.formality[0], dressCode.minFormality || 0);
       const items = closet.items.filter(item => {
-        if (item.type !== slot.key || !item.occasions.includes(occasionName)) return false;
+        if (item.gender !== gender || item.type !== slot.key || !item.occasions.includes(occasionName)) return false;
         if (item.formality < minFormality || item.formality > selected.formality[1]) return false;
         if (dressCode.coverage && !dressCode.coverage.includes(item.coverage)) return false;
         if (slotCode.sleeve && !slotCode.sleeve.includes(item.sleeve)) return false;

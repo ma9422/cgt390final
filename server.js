@@ -6,6 +6,7 @@ const { allowedItems, setCloset } = require("./styling-rules");
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT || 4173);
 const MAX_BODY_BYTES = 16 * 1024;
+const CLOSET_GENDERS = ["female", "men"];
 const MODEL_FIELDS = ["id", "name", "type", "color", "sleeve", "length", "formality", "warmth"];
 const SYSTEM_PROMPT = [
   "You are a personal stylist. Recommend one item per slot from the provided allowed items.",
@@ -125,10 +126,16 @@ async function handleStylist(request, response) {
     sendJson(response, 400, { error: "Choose a supported occasion." });
     return;
   }
+  const gender = body.gender === undefined ? "female" : body.gender;
+  if (typeof gender !== "string" || !CLOSET_GENDERS.includes(gender)) {
+    sendJson(response, 400, { error: "Choose a supported closet." });
+    return;
+  }
 
-  const pools = allowedItems(body.occasion);
+  const pools = allowedItems(body.occasion, gender);
   const modelItems = projectAllowedItems(pools);
   const modelInput = [
+    `Closet: ${gender}`,
     `Occasion: ${body.occasion}`,
     `Dress code constraints: ${JSON.stringify(closet.occasions.find(item => item.name === body.occasion).dressCode)}`,
     `User request: ${body.prompt.trim()}`,
