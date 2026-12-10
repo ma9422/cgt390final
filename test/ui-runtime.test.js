@@ -11,6 +11,7 @@ test("Interview outfit and AI screens render at a 390px viewport without runtime
   const script = source.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
   const handlers = {};
   const nodes = new Map();
+  const storage = new Map();
   const errors = [];
   const document = {
     addEventListener(name, handler) {
@@ -31,7 +32,11 @@ test("Interview outfit and AI screens render at a 390px viewport without runtime
     ClosetStylingRules: stylingRules,
     document,
     window: { innerWidth: 390, scrollTo() {} },
-    localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} },
+    localStorage: {
+      getItem(key) { return storage.get(key) ?? null; },
+      setItem(key, value) { storage.set(key, value); },
+      removeItem(key) { storage.delete(key); }
+    },
     console: { error(...args) { errors.push(args); }, log() {} },
     fetch: async (url, options) => {
       if (url === "closet.json") return { ok: true, json: async () => closet };
@@ -55,6 +60,11 @@ test("Interview outfit and AI screens render at a 390px viewport without runtime
   };
   vm.createContext(context);
   vm.runInContext(script, context, { filename: "index.html" });
+  const firstWeather = JSON.parse(vm.runInContext("JSON.stringify(WEATHER)", context));
+  vm.runInContext("initializeWeather()", context);
+  const refreshedWeather = JSON.parse(vm.runInContext("JSON.stringify(WEATHER)", context));
+  assert.notEqual(refreshedWeather.text, firstWeather.text);
+  assert.notEqual(refreshedWeather.temp, firstWeather.temp);
   vm.runInContext("WEATHER.temp=70", context);
   await new Promise(resolve => setImmediate(resolve));
 

@@ -97,6 +97,15 @@ h1{margin:6px 0 10px;font-size:clamp(32px,9.5vw,44px);font-weight:500;letter-spa
 <script src="styling-rules.js"></script>
 <script>
 const WEATHER={temp:58,text:"cloudy",icon:"⛅"};
+const WEATHER_KEY="closetWeather";
+const WEATHER_OPTIONS=[
+ {text:"sunny",icon:"☀️",min:65,max:85},
+ {text:"partly cloudy",icon:"⛅",min:55,max:75},
+ {text:"cloudy",icon:"☁️",min:45,max:65},
+ {text:"rainy",icon:"🌧️",min:40,max:60},
+ {text:"snowy",icon:"❄️",min:20,max:38},
+ {text:"windy",icon:"🌬️",min:35,max:70}
+];
 const STORAGE_KEY="closetSavedFits";
 const OCCASION_DETAILS={
  Class:["📚","lectures, labs and long days on campus"],
@@ -110,6 +119,23 @@ let D=null;
 let S={view:"home",closetGender:"female",occ:null,fit:{},swap:null,saved:[],t0:null,justSaved:null,isSaved:false,storageError:"",stylistPrompt:"",recommendation:null,stylistLoading:false,stylistError:""};
 const $=s=>document.querySelector(s);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
+function initializeWeather(){
+ let previous=null;
+ try{
+  const saved=localStorage.getItem(WEATHER_KEY);
+  if(saved){
+   const parsed=JSON.parse(saved);
+   if(WEATHER_OPTIONS.some(option=>option.text===parsed?.text)&&Number.isInteger(parsed.temp))previous=parsed;
+  }
+ }catch(error){console.error("The previous weather could not be loaded.",error)}
+ const options=WEATHER_OPTIONS.filter(option=>option.text!==previous?.text);
+ const condition=pick(options.length?options:WEATHER_OPTIONS);
+ let temp=condition.min+Math.floor(Math.random()*(condition.max-condition.min+1));
+ if(temp===previous?.temp)temp=temp<condition.max?temp+1:temp-1;
+ Object.assign(WEATHER,{text:condition.text,icon:condition.icon,temp});
+ try{localStorage.setItem(WEATHER_KEY,JSON.stringify(WEATHER))}
+ catch(error){console.error("The generated weather could not be saved.",error)}
+}
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const occasion=o=>D.occasions.find(item=>item.name===o);
 const allowedItems=ClosetStylingRules.allowedItems;
@@ -379,6 +405,7 @@ document.addEventListener("click",e=>{
 });
 async function start(){
  try{
+  initializeWeather();
   const response=await fetch("closet.json");
   if(!response.ok)throw new Error("The closet file could not be loaded.");
   const closet=await response.json();
