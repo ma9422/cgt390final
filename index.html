@@ -44,6 +44,9 @@ h1{margin:6px 0 10px;font-size:clamp(32px,9.5vw,44px);font-weight:500;letter-spa
 .photo.occ{aspect-ratio:1/.72}
 .photo img{width:100%;height:100%;object-fit:contain}
 .photo img.multiply,.th img.multiply{mix-blend-mode:multiply}
+.accessory-grid{display:grid;width:100%;height:100%;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4px}
+.accessory-thumb{display:grid;min-width:0;min-height:0;place-items:center}
+.accessory-thumb img{width:100%;height:100%;object-fit:contain}
 .photo .e{font-size:46px}
 .em{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:36px;border:1px solid #0002}
 .chip{position:absolute;right:8px;bottom:8px;padding:4px 10px;border-radius:999px;background:#fff;font-size:14px;font-weight:600;box-shadow:0 1px 2px #0003}
@@ -55,6 +58,7 @@ h1{margin:6px 0 10px;font-size:clamp(32px,9.5vw,44px);font-weight:500;letter-spa
 
 .opt{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;margin-bottom:10px;padding:8px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px}
 .opt[aria-current=true]{border-color:var(--ink)}
+.opt[aria-pressed=true]{border-color:var(--ink);background:var(--stone)}
 .opt b{display:block;font-size:16px;font-weight:500}
 .opt small{font-size:14px;color:var(--muted)}
 .th{width:56px;height:56px;flex:none;display:grid;place-items:center;overflow:hidden;background:var(--blue)}
@@ -85,7 +89,7 @@ h1{margin:6px 0 10px;font-size:clamp(32px,9.5vw,44px);font-weight:500;letter-spa
 <body>
 <main class="app" id="app" aria-live="polite"></main>
 <nav class="nav" aria-label="Main">
-  <button class="pill" id="nHome" data-act="home" disabled>Dress me</button>
+  <button class="pill" id="nHome" data-act="home" disabled>create an outfit</button>
   <button class="pill" id="nStylist" data-act="stylist" disabled>AI stylist</button>
   <button class="pill" id="nSaved" data-act="saved" disabled>Saved fits</button>
 </nav>
@@ -112,6 +116,10 @@ const allowedItems=ClosetStylingRules.allowedItems;
 const pool=k=>allowedItems(S.occ)[k]||[];
 const details=o=>OCCASION_DETAILS[o]||["👗","choose an outfit for today"];
 const slotLabel=k=>D.slots.find(slot=>slot.key===k)?.label||k;
+const fitItems=(fit,k)=>{
+ const value=fit[k];
+ return k==="head"?(Array.isArray(value)?value.filter(Boolean):value?[value]:[]):value?[value]:[];
+};
 const slug=o=>o.toLowerCase().replace(/\s+/g,"-");
 const tint=n=>n%2?" stone":"";
 const weatherPool=(k,matches)=>{
@@ -125,9 +133,11 @@ function makeFit(){
  D.slots.forEach(slot=>{
   const all=candidates[slot.key];
   const options=weatherPool(slot.key,all);
-  const alternatives=options.filter(item=>item.id!==previousFit[slot.key]?.id);
-  const allAlternatives=all.filter(item=>item.id!==previousFit[slot.key]?.id);
-  S.fit[slot.key]=alternatives.length?pick(alternatives):allAlternatives.length?pick(allAlternatives):all.length?pick(options):null;
+  const previousItems=fitItems(previousFit,slot.key);
+  const alternatives=options.filter(item=>!previousItems.some(previous=>item.id===previous.id));
+  const allAlternatives=all.filter(item=>!previousItems.some(previous=>item.id===previous.id));
+  const selected=alternatives.length?pick(alternatives):allAlternatives.length?pick(allAlternatives):all.length?pick(options):null;
+  S.fit[slot.key]=slot.key==="head"?(selected?[selected]:[]):selected;
  });
  S.fitOcc=S.occ;
  const warmSlots=D.slots.filter(slot=>WEATHER.temp<60&&(slot.key==="top"||slot.key==="extra")&&candidates[slot.key].some(i=>i.warmth>=2));
@@ -163,8 +173,8 @@ function stylist(){
     <p class="desc">You asked: “${esc(recommendation.prompt)}”</p>
     <p class="lede">${esc(recommendation.why)}</p>
     <div class="stylist-picks">${D.slots.map(slot=>{
-      const item=recommendation.fit[slot.key];
-      return item?`<div class="stylist-pick"><span class="th">${pic(item)}</span><span class="desc">${esc(slotLabel(slot.key))}: ${esc(item.name)}</span></div>`:`<p class="note">${esc(slotLabel(slot.key))}: nothing in your closet fits this dress code</p>`;
+      const items=fitItems(recommendation.fit,slot.key);
+      return items.length?`<div class="stylist-pick"><span class="th">${items.length>1?`<span class="accessory-grid">${items.map(item=>`<span class="accessory-thumb">${pic(item)}</span>`).join("")}</span>`:pic(items[0])}</span><span class="desc">${esc(slotLabel(slot.key))}: ${items.map(item=>esc(item.name)).join(" + ")}</span></div>`:`<p class="note">${esc(slotLabel(slot.key))}: nothing in your closet fits this dress code</p>`;
     }).join("")}</div>
     ${recommendation.adjusted?`<p class="note" role="status">${recommendation.occ==="Interview"?"adjusted to fit the interview dress code":"adjusted to fit the occasion dress code"}</p>`:""}
     <button class="pill solid" data-act="wear">Wear this look</button>
@@ -183,12 +193,16 @@ function stylist(){
     </div>${S.stylistError?`<p class="note" role="alert">${esc(S.stylistError)}</p>`:""}${result}${logo}`;
 }
 function outfit(){
-  const card=(slot,idx)=>{const k=slot.key,i=S.fit[k],n=pool(k).length;
-    if(!i)return `<div class="hang"><span class="clip"></span><span class="photo${tint(idx)}"><span class="desc">nothing in your closet fits this dress code</span></span><span class="hash">#${esc(slot.key)}</span></div>`;
-    const swapText=n>1?"Tap to swap.":"No other tagged options.";
-    return `<button class="hang" data-act="swap" data-v="${esc(k)}" aria-label="${esc(i.name)}. ${esc(i.alt)} ${swapText}">
-      <span class="clip"></span><span class="photo${tint(idx)}">${pic(i)}${n>1?'<span class="chip">⇄ swap</span>':""}</span>
-      <span class="hash">#${esc(slot.key)}</span><span class="desc">${esc(i.name)}</span></button>`};
+  const card=(slot,idx)=>{const k=slot.key,items=fitItems(S.fit,k),n=pool(k).length;
+    if(!items.length&&k==="head"&&n)return `<button class="hang" data-act="swap" data-v="${esc(k)}" aria-label="No accessories selected. Tap to add accessories.">
+      <span class="clip"></span><span class="photo${tint(idx)}"><span class="desc">no accessories selected</span></span>
+      <span class="hash">#${esc(slot.key)}</span><span class="desc">Tap to add accessories.</span></button>`;
+    if(!items.length)return `<div class="hang"><span class="clip"></span><span class="photo${tint(idx)}"><span class="desc">nothing in your closet fits this dress code</span></span><span class="hash">#${esc(slot.key)}</span></div>`;
+    const swapText=k==="head"?"Tap to edit accessories.":n>1?"Tap to swap.":"No other tagged options.";
+    const image=items.length>1?`<span class="accessory-grid">${items.map(item=>`<span class="accessory-thumb">${pic(item)}</span>`).join("")}</span>`:pic(items[0]);
+    return `<button class="hang" data-act="swap" data-v="${esc(k)}" aria-label="${items.map(item=>`${esc(item.name)}. ${esc(item.alt)}`).join(" ")} ${swapText}">
+      <span class="clip"></span><span class="photo${tint(idx)}">${image}${k==="head"||n>1?'<span class="chip">⇄ swap</span>':""}</span>
+      <span class="hash">#${esc(slot.key)}</span><span class="desc">${items.map(item=>esc(item.name)).join(" + ")}</span></button>`};
   return `<h1>your ${S.occ.toLowerCase()} fit</h1>
   <p class="lede"><span aria-hidden="true">${WEATHER.icon}</span> ${WEATHER.temp}°F and ${WEATHER.text}.</p>
   <p class="note">Why this outfit: ${esc(S.why)}</p>
@@ -200,6 +214,13 @@ function outfit(){
 }
 function swap(){
   const k=S.swap,ph=slotLabel(k),options=pool(k);
+  if(k==="head"){
+   const selected=new Set(S.swapSelection||[]);
+   return `<h1>choose your accessories</h1><p class="lede">Choose any combination of glasses and hairpieces.</p>
+   ${options.length?options.map(i=>`<button class="opt" data-act="toggle-accessory" data-v="${esc(i.id)}" aria-label="${esc(i.name)}. ${esc(i.alt)}" aria-pressed="${selected.has(i.id)}">
+    <span class="th" aria-hidden="true">${pic(i)}</span><span><b>${esc(i.name)}</b><small>${selected.has(i.id)?"Selected · tap to remove":"Tap to add"}</small></span></button>`).join(""):'<p class="note">nothing in your closet fits this dress code</p>'}
+   <div class="actions"><button class="pill" data-act="cancel">Cancel</button><button class="pill solid" data-act="apply-accessories">Apply</button></div>`;
+  }
   return `<h1>swap your ${esc(ph)}</h1><p class="lede">Choose one that works for ${esc(S.occ.toLowerCase())}.</p>
   ${options.length?options.map(i=>`<button class="opt" data-act="choose" data-v="${esc(i.id)}" aria-label="${esc(i.name)}. ${esc(i.alt)}" ${i.id===S.fit[k]?.id?'aria-current="true"':""}>
     <span class="th" aria-hidden="true">${pic(i)}</span><span><b>${esc(i.name)}</b>${i.id===S.fit[k]?.id?"<small>Current pick</small>":""}</span></button>`).join(""):'<p class="note">nothing in your closet fits this dress code</p>'}
@@ -213,7 +234,7 @@ function saved(){
   return `<h1>saved fits</h1><p class="lede">${S.saved.length} saved on this device.</p>
    ${S.storageError?`<p class="note" role="alert">${esc(S.storageError)}</p>`:""}${list}
    <div class="actions"><button class="pill" data-act="clear" ${S.saved.length?"":"disabled"}>Clear saved fits</button>
-   ${S.saved.length?"":'<button class="pill solid" data-act="home">Dress me</button>'}</div>`;
+   ${S.saved.length?"":'<button class="pill solid" data-act="home">create an outfit</button>'}</div>`;
 }
 const OCCASION_CUES=[
  ["Night Out",/\b(night\s*out|party|concert|club|going out)\b/i],
@@ -236,7 +257,10 @@ function recommend(prompt){
    const valid=validModelPicks(result?.picks,candidates);
    const adjusted=Boolean(result?.adjusted)||!valid;
    const fit=valid
-    ?Object.fromEntries(result.picks.map(pick=>[pick.slot,candidates[pick.slot].find(item=>item.id===pick.itemId)||null]))
+    ?Object.fromEntries(result.picks.map(({slot,itemId})=>{
+      const item=candidates[slot].find(candidate=>candidate.id===itemId)||null;
+      return [slot,slot==="head"?(item?[item]:[]):item];
+    }))
     :ruleBasedFit(candidates);
    const why=typeof result?.explanation==="string"?result.explanation:"I adjusted the picks to use only items that fit the dress code.";
    S.recommendation={occ:selectedOccasion,fit,why,adjusted,prompt:text};
@@ -265,7 +289,8 @@ function ruleBasedFit(candidates){
  return Object.fromEntries(D.slots.map(slot=>{
   const options=candidates[slot.key]||[];
   const weatherOptions=weatherPool(slot.key,options);
-  return [slot.key,pick(weatherOptions.length?weatherOptions:options)||null];
+  const selected=pick(weatherOptions.length?weatherOptions:options)||null;
+  return [slot.key,slot.key==="head"?(selected?[selected]:[]):selected];
  }));
 }
 function render(){
@@ -318,12 +343,14 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("[data-act]");if(!b)return;
   const a=b.dataset.act,v=b.dataset.v;
   if(a==="occ"){S.occ=v;S.t0=Date.now();makeFit();S.view="outfit"}
-  else if(a==="swap"){if(pool(v).length>1){S.swap=v;S.view="swap"}}
-  else if(a==="choose"){const item=pool(S.swap).find(i=>i.id===v);if(item){S.fit[S.swap]=item;S.isSaved=false;S.justSaved=null;S.view="outfit"}}
-  else if(a==="cancel"){S.view="outfit"}
+  else if(a==="swap"){if(v==="head"?pool(v).length>0:pool(v).length>1){S.swap=v;S.swapSelection=v==="head"?fitItems(S.fit,v).map(item=>item.id):null;S.view="swap"}}
+  else if(a==="toggle-accessory"){const selected=new Set(S.swapSelection||[]);if(selected.has(v))selected.delete(v);else selected.add(v);S.swapSelection=[...selected]}
+  else if(a==="apply-accessories"){S.fit.head=pool("head").filter(item=>(S.swapSelection||[]).includes(item.id));S.swap=null;S.swapSelection=null;S.isSaved=false;S.justSaved=null;S.view="outfit"}
+  else if(a==="choose"){const item=pool(S.swap).find(i=>i.id===v);if(item){S.fit[S.swap]=item;S.swap=null;S.isSaved=false;S.justSaved=null;S.view="outfit"}}
+  else if(a==="cancel"){S.swap=null;S.swapSelection=null;S.view="outfit"}
   else if(a==="again"){makeFit()}
   else if(a==="save"){const sec=Math.round((Date.now()-S.t0)/1000);
-    S.saved.unshift({occ:S.occ,items:D.slots.map(slot=>S.fit[slot.key]).filter(Boolean),sec});
+    S.saved.unshift({occ:S.occ,items:D.slots.flatMap(slot=>fitItems(S.fit,slot.key)),sec});
     S.isSaved=persistSaved();S.justSaved=sec}
   else if(a==="clear"){
    S.saved=[];

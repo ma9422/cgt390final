@@ -63,6 +63,16 @@ test("Interview outfit and AI screens render at a 390px viewport without runtime
   assert.ok(outfitHtml.includes("nothing in your closet fits this dress code"));
   assert.ok(!outfitHtml.includes("Black high-neck button vest"));
   assert.ok(!outfitHtml.includes("mini skirt"));
+  click("swap", "head");
+  assert.ok(nodes.get("#app").innerHTML.includes("Choose any combination of glasses and hairpieces."));
+  for (const id of vm.runInContext("S.swapSelection.slice()", context)) click("toggle-accessory", id);
+  click("toggle-accessory", "black-square-glasses");
+  click("toggle-accessory", "brown-floral-claw-clip");
+  click("apply-accessories");
+  const accessoryOutfitHtml = nodes.get("#app").innerHTML;
+  assert.ok(accessoryOutfitHtml.includes("Black square glasses"));
+  assert.ok(accessoryOutfitHtml.includes("Brown floral claw clip"));
+  assert.ok(accessoryOutfitHtml.includes("accessory-grid"));
   click("again");
   assert.ok(!nodes.get("#app").innerHTML.includes("Black high-neck button vest"));
   assert.ok(!nodes.get("#app").innerHTML.includes("mini skirt"));
